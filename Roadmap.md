@@ -50,7 +50,7 @@ source ~60 s.
 - [ ] CPU-fault crash screen on 3DS with Luma3DS "Set developer UNITINFO" — maintainer, later
 
 ## M1b — Events, scenes, input
-- [ ] Event bus + scenes ([spec 001](Spec-001-Event-Bus-And-Scenes)) — spec approved, plan written (5 stages)
+- [ ] Event bus + scenes ([spec 001](Spec-001-Event-Bus-And-Scenes)) — in progress: stage 1 of 5 done (building blocks)
 - [ ] Input: Circle Pad, C-Stick/ZL/ZR (New 3DS), touch; PC mapping (gamepad, mouse = touch)
 
 ## M2 — 2D graphics
