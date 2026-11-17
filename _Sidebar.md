@@ -6,6 +6,7 @@
 
 **Guides**
 
+- [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Getting started](Guide-Getting-Started)
 
 **API reference**
