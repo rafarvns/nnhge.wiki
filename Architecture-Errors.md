@@ -3,7 +3,7 @@
 
 # Errors, asserts and crashes
 
-> Status: **implemented** (spec 002 stage 5), except writing `crash.txt` (stage 7).
+> Status: **implemented** (spec 002 stages 5 and 7).
 > API: [assert.md](API-Assert), [result.md](API-Result).
 
 ## Two kinds of failure

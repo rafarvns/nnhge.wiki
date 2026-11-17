@@ -14,6 +14,7 @@
 - [assert — catching bugs](API-Assert)
 - [build — build flavors](API-Build)
 - [debug — debug text](API-Debug)
+- [fs — files and saves](API-Fs)
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons](API-Input)
 - [log — logging](API-Log)
