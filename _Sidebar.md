@@ -15,6 +15,7 @@
 - [debug — debug text](API-Debug)
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons](API-Input)
+- [log — logging](API-Log)
 - [PC simulator](API-Simulator)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
