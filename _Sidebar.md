@@ -17,6 +17,7 @@
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons](API-Input)
 - [log — logging](API-Log)
+- [memory — tagged allocations, stats, budgets](API-Memory)
 - [result — recoverable errors](API-Result)
 - [PC simulator](API-Simulator)
 - [time — clock, frame delta, fixed timestep](API-Time)
