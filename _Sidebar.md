@@ -11,11 +11,13 @@
 **API reference**
 
 - [app — lifecycle and main loop](API-App)
+- [assert — catching bugs](API-Assert)
 - [build — build flavors](API-Build)
 - [debug — debug text](API-Debug)
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons](API-Input)
 - [log — logging](API-Log)
+- [result — recoverable errors](API-Result)
 - [PC simulator](API-Simulator)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
