@@ -19,8 +19,10 @@
 - [input — buttons](API-Input)
 - [log — logging](API-Log)
 - [memory — tagged allocations, stats, budgets](API-Memory)
+- [profile — frame profiler](API-Profile)
 - [result — recoverable errors](API-Result)
 - [PC simulator](API-Simulator)
+- [system — capabilities and system info](API-System)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
 **Architecture**
