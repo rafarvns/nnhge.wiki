@@ -5,6 +5,8 @@
 
 Status: draft
 Author: NNHGE maintainers · Date: 2026-11-17
+Depends on: [spec 002 — core foundation](Spec-002-Core-Foundation) (logging, asserts, platform
+contract), which is implemented first.
 
 ## Problem and goal
 

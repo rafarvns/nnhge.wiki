@@ -19,11 +19,17 @@
 **Architecture**
 
 - [Overview](Architecture)
+- [Debugging tools](Architecture-Debugging)
 - [Architecture decisions](Architecture-Decisions)
+- [Errors, asserts and crashes](Architecture-Errors)
 - [Events](Architecture-Events)
+- [Core foundation](Architecture-Foundation)
+- [Logging](Architecture-Logging)
 - [Design patterns](Architecture-Patterns)
+- [Core and platform libraries](Architecture-Platforms)
 - [Project structure](Architecture-Project-Structure)
 - [Scenes](Architecture-Scenes)
+- [Security and safety](Architecture-Security)
 
 **How we work**
 
@@ -46,3 +52,4 @@
 
 - [Overview](Specs)
 - [Spec 001: Event bus and scenes](Spec-001-Event-Bus-And-Scenes)
+- [Spec 002: Core foundation](Spec-002-Core-Foundation)
