@@ -52,4 +52,6 @@
 
 - [Overview](Specs)
 - [Spec 001: Event bus and scenes](Spec-001-Event-Bus-And-Scenes)
+- [Plan 002: Core foundation](Spec-002-Core-Foundation-Plan)
 - [Spec 002: Core foundation](Spec-002-Core-Foundation)
+- [Tasks 002: Core foundation](Spec-002-Core-Foundation-Tasks)
