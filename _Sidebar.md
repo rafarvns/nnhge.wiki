@@ -11,6 +11,7 @@
 **API reference**
 
 - [app — lifecycle and main loop](API-App)
+- [build — build flavors](API-Build)
 - [debug — debug text](API-Debug)
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons](API-Input)
