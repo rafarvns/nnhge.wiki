@@ -11,4 +11,4 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | # | Spec | Status |
 |---|------|--------|
 | 001 | [Event bus and scenes](Spec-001-Event-Bus-And-Scenes) | draft — next |
-| 002 | [Core foundation](Spec-002-Core-Foundation) (core + platform libraries, time, logs, errors, memory, debug tools, file safety) | implemented (3DS hardware check pending) |
+| 002 | [Core foundation](Spec-002-Core-Foundation) (core + platform libraries, time, logs, errors, memory, debug tools, file safety) | implemented, verified on 3DS |
