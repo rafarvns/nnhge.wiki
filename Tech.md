@@ -8,10 +8,10 @@ installed toolchain headers, not written from memory; when a version changes, re
 
 | Technology | Used for | Where in the tree | Notes |
 |------------|----------|-------------------|-------|
-| devkitPro (devkitARM, libctru, citro2d, citro3d) | 3DS backend, `.3dsx`/SMDH | `engine/src/platform/3ds/` | [devkitpro-3ds.md](Tech-Devkitpro-3ds) |
+| devkitPro (devkitARM, libctru, citro2d, citro3d) | 3DS backend, `.3dsx`/SMDH | `engine/platforms/3ds/` | [devkitpro-3ds.md](Tech-Devkitpro-3ds) |
 | CMake + Ninja (+ ccache) | Build system for every target | `CMakeLists.txt`, `cmake/`, `CMakePresets.json` | [cmake.md](Tech-Cmake) |
 | C++20 (engine subset) | All engine and tool code | everywhere | [cpp.md](Tech-Cpp) |
-| SDL 3.4 | PC simulator backend | `engine/src/platform/pc/` | [sdl3.md](Tech-Sdl3) |
+| SDL 3.4 | PC simulator backend | `engine/platforms/pc/` | [sdl3.md](Tech-Sdl3) |
 | GitHub Actions | CI (Linux PC + 3DS container) | `.github/workflows/ci.yml` | [cmake.md](Tech-Cmake#ci) |
 
 Versions in use (2026-11-17): devkitARM r68 (GCC 16.1), libctru 2.7.1, citro2d 1.7.0, citro3d 1.7.1, 3dstools 1.3.1,

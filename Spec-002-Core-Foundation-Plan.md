@@ -3,7 +3,7 @@
 
 # Plan 002: Core foundation
 
-Status: approved (follows spec approval, 2026-11-17)
+Status: in progress (stage 1 done)
 Spec: [spec.md](Spec-002-Core-Foundation)
 
 ## Constitution Check (before design)
