@@ -23,6 +23,7 @@
 - [memory — tagged allocations, stats, budgets](API-Memory)
 - [profile — frame profiler](API-Profile)
 - [result — recoverable errors](API-Result)
+- [scene — scenes and the scene stack](API-Scene)
 - [PC simulator](API-Simulator)
 - [system — capabilities and system info](API-System)
 - [time — clock, frame delta, fixed timestep](API-Time)
