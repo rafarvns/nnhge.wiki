@@ -3,7 +3,7 @@
 
 # Spec 009: Packaging — icon, metadata and installable `.cia`
 
-Status: approved (2026-11-18)
+Status: in progress (approved 2026-11-18)
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 007](Spec-007-Assets-And-Romfs) (romfs), [spec 008](Spec-008-Audio) (WAV checks).
 Implements ROADMAP M5.

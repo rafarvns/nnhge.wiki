@@ -3,7 +3,7 @@
 
 # Plan 009: Packaging — icon, metadata and installable `.cia`
 
-Status: draft
+Status: in progress (approved 2026-11-18)
 Spec: [spec.md](Spec-009-Packaging) · Decision D22 (below)
 
 ## Constitution Check (before design)
