@@ -3,7 +3,7 @@
 
 # Plan 010: The `nnh` tool and `nnh run`
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (approved and implemented 2026-11-18)
 Spec: [spec.md](Spec-010-Nnh-Cli-Run) · Decision D23 (below) · Updates D8
 
 ## Constitution Check (before design)
