@@ -20,6 +20,7 @@
 - [gfx — screens and colors](API-Gfx)
 - [input — buttons, sticks, touch](API-Input)
 - [log — logging](API-Log)
+- [math — 2D value types](API-Math)
 - [memory — tagged allocations, stats, budgets](API-Memory)
 - [profile — frame profiler](API-Profile)
 - [result — recoverable errors](API-Result)
