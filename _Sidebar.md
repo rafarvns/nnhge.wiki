@@ -85,4 +85,6 @@
 - [Plan 006: Simulator window — layouts, scale, fullscreen](Spec-006-Simulator-Window-Plan)
 - [Spec 006: Simulator window — layouts, scale, fullscreen](Spec-006-Simulator-Window)
 - [Tasks 006: Simulator window — layouts, scale, fullscreen](Spec-006-Simulator-Window-Tasks)
+- [Plan 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs-Plan)
 - [Spec 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs)
+- [Tasks 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs-Tasks)

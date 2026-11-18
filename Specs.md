@@ -14,6 +14,6 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | 002 | [Core foundation](Spec-002-Core-Foundation) (core + platform libraries, time, logs, errors, memory, debug tools, file safety) | implemented, verified on 3DS |
 | 005 | [Text: the built-in NNHGE font](Spec-005-Text-And-Builtin-Font) (same pixels on every system, UTF-8 Latin-1, measuring, debug text) | implemented, verified on 3DS |
 | 006 | [Simulator window](Spec-006-Simulator-Window) (layouts, scale, fullscreen, remembered settings) | implemented |
-| 007 | [Assets and romfs](Spec-007-Assets-And-Romfs) (assets folder, conversion, romfs/PC packaging, textures and data files by path) | draft |
+| 007 | [Assets and romfs](Spec-007-Assets-And-Romfs) (assets folder, conversion, romfs/PC packaging, textures and data files by path) | approved |
 | 003 | [Full input](Spec-003-Full-Input) (Circle Pad, C-Stick, touch; PC keyboard, mouse and gamepad) | implemented — New 3DS run pending |
 | 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | implemented, verified on 3DS |
