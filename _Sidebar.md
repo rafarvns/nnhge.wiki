@@ -78,4 +78,6 @@
 - [Plan 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics-Plan)
 - [Spec 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics)
 - [Tasks 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics-Tasks)
+- [Plan 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font-Plan)
 - [Spec 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font)
+- [Tasks 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font-Tasks)
