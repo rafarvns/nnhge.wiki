@@ -3,7 +3,7 @@
 
 # Spec 004: 2D graphics — textures, sprites, shapes, camera
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (2026-11-18); verified on PC and an Old 3DS XL
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 002 — core foundation](Spec-002-Core-Foundation) (memory regions, platform
 contract, debug overlay) — implemented. Related: M3 (`assetc`, romfs) in [ROADMAP](Roadmap).
