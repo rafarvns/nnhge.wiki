@@ -3,7 +3,7 @@
 
 # Plan 006: Simulator window — layouts, scale, fullscreen
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (2026-11-18); checked by the maintainer
 Spec: [spec.md](Spec-006-Simulator-Window)
 
 ## Constitution Check (before design)

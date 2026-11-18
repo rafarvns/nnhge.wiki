@@ -3,7 +3,7 @@
 
 # Spec 006: Simulator window — layouts, scale, fullscreen
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (2026-11-18); checked by the maintainer
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 002](Spec-002-Core-Foundation) (PC platform, developer keys),
 [spec 003](Spec-003-Full-Input) (mouse as touch), [spec 004](Spec-004-2d-Graphics) (renderer).
