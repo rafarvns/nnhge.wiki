@@ -14,6 +14,7 @@
 - [app — lifecycle and main loop](API-App)
 - [assert — catching bugs](API-Assert)
 - [assets — the game's read-only files](API-Assets)
+- [audio — sound effects and the mixer](API-Audio)
 - [build — build flavors](API-Build)
 - [debug — debug text](API-Debug)
 - [events — publish and subscribe](API-Events)
