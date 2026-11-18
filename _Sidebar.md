@@ -72,3 +72,4 @@
 - [Plan 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Plan)
 - [Spec 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input)
 - [Tasks 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Tasks)
+- [Spec 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics)
