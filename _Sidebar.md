@@ -89,4 +89,6 @@
 - [Plan 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs-Plan)
 - [Spec 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs)
 - [Tasks 007: Assets — build pipeline and romfs](Spec-007-Assets-And-Romfs-Tasks)
+- [Plan 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio-Plan)
 - [Spec 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio)
+- [Tasks 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio-Tasks)
