@@ -101,4 +101,6 @@
 - [Plan 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run-Plan)
 - [Spec 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run)
 - [Tasks 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run-Tasks)
+- [Plan 011: NNH Link — build and run from the console](Spec-011-Nnh-Link-Plan)
 - [Spec 011: NNH Link — build and run from the console](Spec-011-Nnh-Link)
+- [Tasks 011: NNH Link — build and run from the console](Spec-011-Nnh-Link-Tasks)
