@@ -69,4 +69,6 @@
 - [Plan 002: Core foundation](Spec-002-Core-Foundation-Plan)
 - [Spec 002: Core foundation](Spec-002-Core-Foundation)
 - [Tasks 002: Core foundation](Spec-002-Core-Foundation-Tasks)
+- [Plan 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Plan)
 - [Spec 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input)
+- [Tasks 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Tasks)
