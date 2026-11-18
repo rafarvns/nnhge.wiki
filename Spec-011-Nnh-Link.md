@@ -3,7 +3,7 @@
 
 # Spec 011: NNH Link — build and run from the console
 
-Status: approved (2026-11-18)
+Status: in progress (approved 2026-11-18)
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 010](Spec-010-Nnh-Cli-Run) (the `nnh` tool, its netloader/log code, decision D23).
 Second half of ROADMAP M6 (decisions D7, D8: builds always happen on the PC).

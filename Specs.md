@@ -18,6 +18,6 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | 008 | [Audio](Spec-008-Audio) (sound effects, streaming music with loop points and fades, mixer groups, silent fallback) | implemented, verified on 3DS |
 | 009 | [Packaging](Spec-009-Packaging) (icon, metadata, installable `.cia` with banner and jingle) | implemented, verified on 3DS |
 | 010 | [The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run) (build, send to the console, readable saved logs, install `.cia`; first half of NNH Link) | implemented, verified on 3DS |
-| 011 | [NNH Link](Spec-011-Nnh-Link) (build and run from the console: `nnh serve`, the console app, pairing, launch and return) | approved |
+| 011 | [NNH Link](Spec-011-Nnh-Link) (build and run from the console: `nnh serve`, the console app, pairing, launch and return) | in progress |
 | 003 | [Full input](Spec-003-Full-Input) (Circle Pad, C-Stick, touch; PC keyboard, mouse and gamepad) | implemented — New 3DS run pending |
 | 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | implemented, verified on 3DS |
