@@ -3,7 +3,7 @@
 
 # Spec 007: Assets — build pipeline and romfs
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (approved and implemented 2026-11-18)
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 002](Spec-002-Core-Foundation) (`nnh::fs`, memory, `Result`),
 [spec 004](Spec-004-2d-Graphics) (textures, `IMAGES`). Implements ROADMAP M3 and decision D6.

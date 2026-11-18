@@ -3,7 +3,7 @@
 
 # Plan 007: Assets — build pipeline and romfs
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (approved and implemented 2026-11-18)
 Spec: [spec.md](Spec-007-Assets-And-Romfs) · Decisions D6, D19 (narrowed by this spec)
 
 ## Constitution Check (before design)
