@@ -3,8 +3,8 @@
 
 # Rendering: 2D now, 3D later
 
-> Status: design for [spec 004](Spec-004-2d-Graphics) (2D graphics, in progress: the draw
-> list exists, the draw calls and backends not yet). 3D (M8) is not built yet; this page fixes the
+> Status: design for [spec 004](Spec-004-2d-Graphics) (2D graphics, in progress: draw
+> list, draw calls, textures and the debug pass exist; the PC and 3DS backends don't draw yet). 3D (M8) is not built yet; this page fixes the
 > structure so it can be added without rewriting games.
 
 ## The frame, per screen

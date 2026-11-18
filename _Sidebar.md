@@ -17,7 +17,7 @@
 - [debug — debug text](API-Debug)
 - [events — publish and subscribe](API-Events)
 - [fs — files and saves](API-Fs)
-- [gfx — screens and colors](API-Gfx)
+- [gfx — screens, colors, 2D drawing, cameras](API-Gfx)
 - [input — buttons, sticks, touch](API-Input)
 - [log — logging](API-Log)
 - [math — 2D value types](API-Math)
@@ -27,6 +27,7 @@
 - [scene — scenes and the scene stack](API-Scene)
 - [PC simulator](API-Simulator)
 - [system — capabilities and system info](API-System)
+- [texture — images on the GPU](API-Texture)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
 **Architecture**
