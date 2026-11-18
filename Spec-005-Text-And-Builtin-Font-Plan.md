@@ -3,7 +3,7 @@
 
 # Plan 005: Text — the built-in NNHGE font
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (2026-11-18); verified on PC and an Old 3DS XL
 Spec: [spec.md](Spec-005-Text-And-Builtin-Font) · Architecture: [rendering.md](Architecture-Rendering)
 
 ## Constitution Check (before design)
