@@ -8,6 +8,7 @@
 
 - [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Getting started](Guide-Getting-Started)
+- [Distributing your game](Guide-Packaging)
 
 **API reference**
 

@@ -16,6 +16,6 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | 006 | [Simulator window](Spec-006-Simulator-Window) (layouts, scale, fullscreen, remembered settings) | implemented |
 | 007 | [Assets and romfs](Spec-007-Assets-And-Romfs) (assets folder, conversion, romfs/PC packaging, textures and data files by path) | implemented, verified on 3DS |
 | 008 | [Audio](Spec-008-Audio) (sound effects, streaming music with loop points and fades, mixer groups, silent fallback) | implemented, verified on 3DS |
-| 009 | [Packaging](Spec-009-Packaging) (icon, metadata, installable `.cia` with banner and jingle) | in progress |
+| 009 | [Packaging](Spec-009-Packaging) (icon, metadata, installable `.cia` with banner and jingle) | implemented, `.cia` verified on 3DS |
 | 003 | [Full input](Spec-003-Full-Input) (Circle Pad, C-Stick, touch; PC keyboard, mouse and gamepad) | implemented — New 3DS run pending |
 | 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | implemented, verified on 3DS |
