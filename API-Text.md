@@ -3,8 +3,8 @@
 
 # text — the built-in NNHGE font
 
-Header: `<nnh/gfx.hpp>` · Spec: [005](Spec-005-Text-And-Builtin-Font) (in progress: debug text
-moves onto this font next) · Drawing in general: [gfx.md](API-Gfx)
+Header: `<nnh/gfx.hpp>` · Spec: [005](Spec-005-Text-And-Builtin-Font) · Drawing in general:
+[gfx.md](API-Gfx) · Debug text uses this font too: [debug.md](API-Debug)
 
 Every game has the NNHGE font: it is part of the engine (its texture is created by `nnh::init()`), so
 text looks **the same, pixel for pixel, on the PC simulator, the 3DS and any future console**, and a
