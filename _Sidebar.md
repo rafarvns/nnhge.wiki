@@ -93,3 +93,4 @@
 - [Plan 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio-Plan)
 - [Spec 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio)
 - [Tasks 008: Audio — sound effects, streaming music, mixer](Spec-008-Audio-Tasks)
+- [Spec 009: Packaging — icon, metadata and installable `.cia`](Spec-009-Packaging)
