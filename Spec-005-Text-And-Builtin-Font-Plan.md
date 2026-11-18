@@ -3,7 +3,7 @@
 
 # Plan 005: Text — the built-in NNHGE font
 
-Status: approved (2026-11-18)
+Status: in progress (approved 2026-11-18)
 Spec: [spec.md](Spec-005-Text-And-Builtin-Font) · Architecture: [rendering.md](Architecture-Rendering)
 
 ## Constitution Check (before design)
