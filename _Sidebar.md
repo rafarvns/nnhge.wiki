@@ -27,6 +27,7 @@
 - [scene — scenes and the scene stack](API-Scene)
 - [PC simulator](API-Simulator)
 - [system — capabilities and system info](API-System)
+- [text — the built-in NNHGE font](API-Text)
 - [texture — images on the GPU](API-Texture)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
