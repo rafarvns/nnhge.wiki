@@ -82,8 +82,8 @@ linked); `text.3dsx` 239,736 bytes.
 - [x] Simulator window ([spec 006](Spec-006-Simulator-Window)): five layouts (F2), scale 1–6× (F3/F4), fit (F5), fullscreen (F9, Alt+Enter), remembered per game; each screen rendered at native resolution and composed — checked by the maintainer (2026-11-18). 3D slider control moves to M8 with stereo rendering
 
 ## M3 — Assets
-- [ ] `assetc`: PNG → platform textures, incremental cache — [spec 007](Spec-007-Assets-And-Romfs) (approved)
-- [ ] romfs packaging (read side of `nnh::fs`; the confined write side comes with spec 002) — [spec 007](Spec-007-Assets-And-Romfs) (approved)
+- [ ] `assetc`: PNG → platform textures, incremental cache — [spec 007](Spec-007-Assets-And-Romfs) (in progress)
+- [ ] romfs packaging (read side of `nnh::fs`; the confined write side comes with spec 002) — [spec 007](Spec-007-Assets-And-Romfs) (in progress)
 
 ## M4 — Audio
 - [ ] Sound effects (WAV), streaming music (OGG), mixer channels — ndsp / SDL3
