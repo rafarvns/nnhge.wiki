@@ -13,4 +13,4 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | 001 | [Event bus and scenes](Spec-001-Event-Bus-And-Scenes) | implemented |
 | 002 | [Core foundation](Spec-002-Core-Foundation) (core + platform libraries, time, logs, errors, memory, debug tools, file safety) | implemented, verified on 3DS |
 | 003 | [Full input](Spec-003-Full-Input) (Circle Pad, C-Stick, touch; PC keyboard, mouse and gamepad) | implemented — New 3DS run pending |
-| 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | draft |
+| 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | approved |

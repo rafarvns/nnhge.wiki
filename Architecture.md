@@ -53,6 +53,7 @@ nnh::frame()
 | [security.md](Architecture-Security) | Threat model, confined files, atomic saves, fuzzing, supply chain |
 | [events.md](Architecture-Events) | The event bus: event types, publish/subscribe, dispatch rules |
 | [scenes.md](Architecture-Scenes) | Scenes and the scene stack (State pattern) |
+| [rendering.md](Architecture-Rendering) | Recorded draw list, passes per screen, one texture type: 2D now, 3D later |
 | [patterns.md](Architecture-Patterns) | Approved design patterns and anti-patterns |
 | [project-structure.md](Architecture-Project-Structure) | Folders, file rules, naming, where code goes |
 | [decisions.md](Architecture-Decisions) | Every architecture decision and why |

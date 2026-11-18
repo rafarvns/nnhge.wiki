@@ -40,6 +40,7 @@
 - [Design patterns](Architecture-Patterns)
 - [Core and platform libraries](Architecture-Platforms)
 - [Project structure](Architecture-Project-Structure)
+- [Rendering: 2D now, 3D later](Architecture-Rendering)
 - [Scenes](Architecture-Scenes)
 - [Security and safety](Architecture-Security)
 
@@ -72,4 +73,6 @@
 - [Plan 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Plan)
 - [Spec 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input)
 - [Tasks 003: Full input — sticks, touch, gamepad](Spec-003-Full-Input-Tasks)
+- [Plan 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics-Plan)
 - [Spec 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics)
+- [Tasks 004: 2D graphics — textures, sprites, shapes, camera](Spec-004-2d-Graphics-Tasks)
