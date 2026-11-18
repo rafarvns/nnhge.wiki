@@ -8,7 +8,9 @@ Header: `<nnh/assets.hpp>` · Spec: [007](Spec-007-Assets-And-Romfs) · Textures
 
 Declare the folder in the game's build: `nnh_add_game(my_game SOURCES ... ASSETS assets)` — every file
 under `assets/` becomes an asset named by its relative path ([cmake.md](Tech-Cmake#common-changes)).
-Example: [`examples/sprites`](https://github.com/rafarvns/nnhge/blob/main/examples/sprites/main.cpp) (textures and a level file).
+Example: [`examples/sprites`](https://github.com/rafarvns/nnhge/blob/main/examples/sprites/main.cpp) (textures and a level file). Sounds and music
+are assets too: `.wav`/`.ogg` files are checked by the build and loaded by path without extension
+([audio.md](API-Audio), [`examples/audio`](https://github.com/rafarvns/nnhge/blob/main/examples/audio/main.cpp)).
 
 A game keeps its content — images, levels, dialogue, tables — in an **assets folder** next to its code.
 The build converts each file for the system and packs them with the game: into the **romfs** inside the

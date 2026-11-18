@@ -3,7 +3,7 @@
 
 # Spec 008: Audio — sound effects, streaming music, mixer
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (approved and implemented 2026-11-18)
 Author: NNHGE maintainers · Date: 2026-11-18
 Depends on: [spec 007](Spec-007-Assets-And-Romfs) (sounds are assets), [spec 002](Spec-002-Core-Foundation)
 (memory tags, `Result`, logs), [spec 001](Spec-001-Event-Bus-And-Scenes) (events). Implements ROADMAP M4.

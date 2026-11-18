@@ -3,7 +3,7 @@
 
 # Plan 008: Audio — sound effects, streaming music, mixer
 
-Status: in progress (approved 2026-11-18)
+Status: implemented (approved and implemented 2026-11-18)
 Spec: [spec.md](Spec-008-Audio) · New decision D21 (below) · Uses spec 007 (assets)
 
 ## Constitution Check (before design)
