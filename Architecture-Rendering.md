@@ -3,9 +3,9 @@
 
 # Rendering: 2D now, 3D later
 
-> Status: design for [spec 004](Spec-004-2d-Graphics) (2D graphics, in progress: everything
-> works in the PC simulator; the 3DS backend comes next). 3D (M8) is not built yet; this page fixes the
-> structure so it can be added without rewriting games.
+> Status: design for [spec 004](Spec-004-2d-Graphics) (2D graphics, in progress:
+> everything works on the PC simulator and on an Old 3DS XL; benchmark still to come). 3D (M8) is not
+> built yet; this page fixes the structure so it can be added without rewriting games.
 
 ## The frame, per screen
 

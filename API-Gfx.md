@@ -6,8 +6,8 @@
 Header: `<nnh/gfx.hpp>` · Design: [architecture/rendering.md](Architecture-Rendering) · Textures:
 [texture.md](API-Texture) · Types: [math.md](API-Math)
 
-> **In progress** ([spec 004](Spec-004-2d-Graphics)): complete on the **PC simulator**; the
-> 3DS draws sprites and shapes from stage 5 (until then nothing appears on the console). Example:
+> **In progress** ([spec 004](Spec-004-2d-Graphics)): works on the PC simulator and on an Old
+> 3DS XL; the benchmark and the closing docs are still to come. Example:
 > [`examples/sprites`](https://github.com/rafarvns/nnhge/blob/main/examples/sprites/main.cpp).
 
 ## Screens
