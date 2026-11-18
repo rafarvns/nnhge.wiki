@@ -82,3 +82,4 @@
 - [Plan 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font-Plan)
 - [Spec 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font)
 - [Tasks 005: Text — the built-in NNHGE font](Spec-005-Text-And-Builtin-Font-Tasks)
+- [Spec 006: Simulator window — layouts, scale, fullscreen](Spec-006-Simulator-Window)
