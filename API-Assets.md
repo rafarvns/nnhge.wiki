@@ -6,8 +6,9 @@
 Header: `<nnh/assets.hpp>` · Spec: [007](Spec-007-Assets-And-Romfs) · Textures:
 [texture.md](API-Texture) · Saves and the game's data folder: [fs.md](API-Fs)
 
-> **In progress** (spec 007): the API below works and is tested; declaring the folder in the build
-> (`nnh_add_game(... ASSETS assets)`) and the PC/3DS readers arrive in the next stages.
+Declare the folder in the game's build: `nnh_add_game(my_game SOURCES ... ASSETS assets)` — every file
+under `assets/` becomes an asset named by its relative path ([cmake.md](Tech-Cmake#common-changes)).
+Example: [`examples/sprites`](https://github.com/rafarvns/nnhge/blob/main/examples/sprites/main.cpp) (textures and a level file).
 
 A game keeps its content — images, levels, dialogue, tables — in an **assets folder** next to its code.
 The build converts each file for the system and packs them with the game: into the **romfs** inside the
