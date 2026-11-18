@@ -97,4 +97,6 @@
 - [Plan 009: Packaging — icon, metadata and installable `.cia`](Spec-009-Packaging-Plan)
 - [Spec 009: Packaging — icon, metadata and installable `.cia`](Spec-009-Packaging)
 - [Tasks 009: Packaging — icon, metadata and installable `.cia`](Spec-009-Packaging-Tasks)
+- [Plan 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run-Plan)
 - [Spec 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run)
+- [Tasks 010: The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run-Tasks)
