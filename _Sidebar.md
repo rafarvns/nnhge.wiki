@@ -18,7 +18,7 @@
 - [events — publish and subscribe](API-Events)
 - [fs — files and saves](API-Fs)
 - [gfx — screens and colors](API-Gfx)
-- [input — buttons](API-Input)
+- [input — buttons, sticks, touch](API-Input)
 - [log — logging](API-Log)
 - [memory — tagged allocations, stats, budgets](API-Memory)
 - [profile — frame profiler](API-Profile)
