@@ -8,6 +8,7 @@
 
 - [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Getting started](Guide-Getting-Started)
+- [NNH Link: build and run from the console](Guide-Nnh-Link)
 - [The `nnh` tool](Guide-Nnh-Tool)
 - [Distributing your game](Guide-Packaging)
 
