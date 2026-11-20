@@ -13,6 +13,7 @@
 
 **API reference**
 
+- [3DS extensions — `<nnh/3ds/...>`](API-3ds-Extensions)
 - [app — lifecycle and main loop](API-App)
 - [assert — catching bugs](API-Assert)
 - [assets — the game's read-only files](API-Assets)
