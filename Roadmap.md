@@ -103,7 +103,7 @@ folder: 9.0 s the first time (Windows), 0.8 s (Linux VM).
 - [x] NNH Link app: discover dev server, list projects, request build, receive and launch — [spec 011](Spec-011-Nnh-Link) (built: the `link/` library, `nnh serve`, the 3DS network and launch extensions and the app `apps/nnh-link`, guide [NNH Link](Guide-Nnh-Link); tested on the Old 3DS XL 2026-11-21)
 - [x] Pairing code for LAN safety — spec 011
 
-- [ ] Console remote: input, screenshots and test scripts from the PC — [spec 013](Spec-013-Console-Remote) (approved; before finishing spec 012, whose console gate it runs)
+- [ ] Console remote: input, screenshots and test scripts from the PC — [spec 013](Spec-013-Console-Remote) (approved; before finishing spec 012, whose console gate it runs; stage 1 done: wire format, reader, schedule and input merge in `engine/core/src/remote/`, pure and fuzzed)
 
 ## M7 — Game structure
 - [ ] Tilemaps and collision — [spec 012](Spec-012-Tilemaps-And-Collision) (approved; stage 1 done: pure `<nnh/collision.hpp>`, [api/collision.md](API-Collision); stage 2 done: maps built in code, `<nnh/tilemap.hpp>`, [api/tilemap.md](API-Tilemap); stage 3 done on PC and 3DS builds: `gfx::draw_tilemap` as tile batches (D26), `AppConfig::gfx.max_tiles`, `examples/platformer` skeleton with a tile benchmark — Old 3DS gate pending)
