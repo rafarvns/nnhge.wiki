@@ -20,6 +20,7 @@
 - [assets — the game's read-only files](API-Assets)
 - [audio — sound effects, music and the mixer](API-Audio)
 - [build — build flavors](API-Build)
+- [collision — boxes and grids](API-Collision)
 - [debug — debug text](API-Debug)
 - [events — publish and subscribe](API-Events)
 - [fs — files and saves](API-Fs)
