@@ -111,3 +111,4 @@
 - [Plan 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision-Plan)
 - [Spec 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision)
 - [Tasks 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision-Tasks)
+- [Spec 013: Console remote — input, screenshots and test scripts from the PC](Spec-013-Console-Remote)
