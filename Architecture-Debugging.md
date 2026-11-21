@@ -45,8 +45,9 @@ Full step-by-step guide: [debugging-on-3ds.md](Guide-Debugging-On-3ds).
 
 ## Driving a game from the PC
 
-> Status: design — [spec 013](Spec-013-Console-Remote), [plan 013](Spec-013-Console-Remote-Plan)
-> (draft), decision D28 (proposed).
+> Status: in progress — [spec 013](Spec-013-Console-Remote), [plan 013](Spec-013-Console-Remote-Plan),
+> decision D28. The console side is in core (`engine/core/src/remote/`, tested on the fake platform); the PC and 3DS
+> transports and the `nnh` side are not written yet, so nothing can drive a game today.
 
 `nnh run <game> --script <file.nnhs>` will press buttons, touch the screen, take screenshots of both screens and check
 the log of a Debug/Development game, on the console or in the simulator (`--pc`), over the connection the game already
