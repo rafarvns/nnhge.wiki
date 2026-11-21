@@ -106,4 +106,6 @@
 - [Plan 011: NNH Link — build and run from the console](Spec-011-Nnh-Link-Plan)
 - [Spec 011: NNH Link — build and run from the console](Spec-011-Nnh-Link)
 - [Tasks 011: NNH Link — build and run from the console](Spec-011-Nnh-Link-Tasks)
+- [Plan 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision-Plan)
 - [Spec 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision)
+- [Tasks 012: Tilemaps and collision](Spec-012-Tilemaps-And-Collision-Tasks)
