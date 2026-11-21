@@ -36,6 +36,7 @@
 - [system — capabilities and system info](API-System)
 - [text — the built-in NNHGE font](API-Text)
 - [texture — images on the GPU](API-Texture)
+- [tilemap — maps of tiles, objects and properties](API-Tilemap)
 - [time — clock, frame delta, fixed timestep](API-Time)
 
 **Architecture**
