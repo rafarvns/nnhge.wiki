@@ -19,7 +19,7 @@ To start a new spec, copy `_templates/` to `NNN-<slug>/` with the next free numb
 | 009 | [Packaging](Spec-009-Packaging) (icon, metadata, installable `.cia` with banner and jingle) | implemented, verified on 3DS |
 | 010 | [The `nnh` tool and `nnh run`](Spec-010-Nnh-Cli-Run) (build, send to the console, readable saved logs, install `.cia`; first half of NNH Link) | implemented, verified on 3DS |
 | 011 | [NNH Link](Spec-011-Nnh-Link) (build and run from the console: `nnh serve`, the console app, pairing, launch and return) | implemented |
-| 012 | [Tilemaps and collision](Spec-012-Tilemaps-And-Collision) (Tiled maps converted at build time, layers with parallax, objects and properties, moving boxes against solid and one-way tiles, overlaps) | in progress (stages 0–3 done; the stage-3 gate passed on the Old 3DS XL: 6 layers / 600 sprites at 60 Hz) |
+| 012 | [Tilemaps and collision](Spec-012-Tilemaps-And-Collision) (Tiled maps converted at build time, layers with parallax, objects and properties, moving boxes against solid and one-way tiles, overlaps) | in progress (stages 0–4 done: maps built in code, drawn and loaded from `.nnhmap`; the stage-3 gate passed on the Old 3DS XL: 6 layers / 600 sprites at 60 Hz; next: the Tiled converter) |
 | 013 | [Console remote](Spec-013-Console-Remote) (the PC presses buttons, touches, takes screenshots and runs test scripts on a Development game, console or simulator) | implemented, verified on 3DS (it ran spec 012's gate) |
 | 003 | [Full input](Spec-003-Full-Input) (Circle Pad, C-Stick, touch; PC keyboard, mouse and gamepad) | implemented — New 3DS run pending |
 | 004 | [2D graphics](Spec-004-2d-Graphics) (textures, sprites, shapes, layers, camera; ready for 3D) | implemented, verified on 3DS |
