@@ -125,3 +125,6 @@
 - [Plan 016: Sprite animation](Spec-016-Sprite-Animation-Plan)
 - [Spec 016: Sprite animation](Spec-016-Sprite-Animation)
 - [Tasks 016: Sprite animation](Spec-016-Sprite-Animation-Tasks)
+- [Plan 017: Input actions](Spec-017-Input-Actions-Plan)
+- [Spec 017: Input actions](Spec-017-Input-Actions)
+- [Tasks 017: Input actions](Spec-017-Input-Actions-Tasks)
