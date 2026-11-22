@@ -23,6 +23,7 @@
 - [audio — sound effects, music and the mixer](API-Audio)
 - [build — build flavors](API-Build)
 - [collision — boxes and grids](API-Collision)
+- [data — typed game data in text files](API-Data)
 - [debug — debug text](API-Debug)
 - [events — publish and subscribe](API-Events)
 - [fs — files and saves](API-Fs)
