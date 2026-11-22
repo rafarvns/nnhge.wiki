@@ -122,3 +122,6 @@
 - [Plan 015: Tweens and timers](Spec-015-Tweens-And-Timers-Plan)
 - [Spec 015: Tweens and timers](Spec-015-Tweens-And-Timers)
 - [Tasks 015: Tweens and timers](Spec-015-Tweens-And-Timers-Tasks)
+- [Plan 016: Sprite animation](Spec-016-Sprite-Animation-Plan)
+- [Spec 016: Sprite animation](Spec-016-Sprite-Animation)
+- [Tasks 016: Sprite animation](Spec-016-Sprite-Animation-Tasks)
