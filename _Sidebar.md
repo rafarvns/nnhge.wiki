@@ -17,6 +17,7 @@
 **API reference**
 
 - [3DS extensions — `<nnh/3ds/...>`](API-3ds-Extensions)
+- [Input actions](API-Actions)
 - [animation — sprite sheets, clips, markers and state machines](API-Animation)
 - [app — lifecycle and main loop](API-App)
 - [assert — catching bugs](API-Assert)

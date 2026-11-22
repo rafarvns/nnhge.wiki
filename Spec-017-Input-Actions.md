@@ -3,8 +3,8 @@
 
 # Spec 017: Input actions
 
-Status: approved (2026-11-22, maintainer pre-approved recommendations: every open question below is answered with
-the recommended answer)
+Status: implemented (console check pending) — approved 2026-11-22 (maintainer pre-approved recommendations: every
+open question below is answered with the recommended answer); implemented 2026-11-22 except the console run (T7.2)
 Author: NNHGE maintainers · Date: 2026-11-22
 Depends on: [spec 001](Spec-001-Event-Bus-And-Scenes) (event bus, scenes; scene attachments of
 [D30](Architecture-Decisions)), [spec 002](Spec-002-Core-Foundation) (memory tags, asserts,
