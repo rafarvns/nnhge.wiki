@@ -41,6 +41,7 @@
 - [texture — images on the GPU](API-Texture)
 - [tilemap — maps of tiles, objects and properties](API-Tilemap)
 - [time — clock, frame delta, fixed timestep](API-Time)
+- [tween — easings, tweens, sequences and timers](API-Tween)
 
 **Architecture**
 
