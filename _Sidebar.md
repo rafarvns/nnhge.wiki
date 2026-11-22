@@ -132,4 +132,6 @@
 - [Plan 017: Input actions](Spec-017-Input-Actions-Plan)
 - [Spec 017: Input actions](Spec-017-Input-Actions)
 - [Tasks 017: Input actions](Spec-017-Input-Actions-Tasks)
+- [Plan 018: Camera helpers](Spec-018-Camera-Helpers-Plan)
 - [Spec 018: Camera helpers](Spec-018-Camera-Helpers)
+- [Tasks 018: Camera helpers](Spec-018-Camera-Helpers-Tasks)
