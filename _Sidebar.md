@@ -115,3 +115,6 @@
 - [Plan 013: Console remote — input, screenshots and test scripts from the PC](Spec-013-Console-Remote-Plan)
 - [Spec 013: Console remote — input, screenshots and test scripts from the PC](Spec-013-Console-Remote)
 - [Tasks 013: Console remote — input, screenshots and test scripts from the PC](Spec-013-Console-Remote-Tasks)
+- [Plan 014: Data assets](Spec-014-Data-Assets-Plan)
+- [Spec 014: Data assets](Spec-014-Data-Assets)
+- [Tasks 014: Data assets](Spec-014-Data-Assets-Tasks)
