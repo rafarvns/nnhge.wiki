@@ -7,7 +7,8 @@ Open-source C++ game engine that builds **native games for homebrew-enabled Nint
 starting with the **Nintendo 3DS**, and runs the same code in a **desktop simulator** (Windows first).
 
 > Early development. What works today, on the PC simulator and on 3DS: the engine loop, events and
-> scenes, full input, 2D graphics and text, assets, audio, collision and tilemaps (being finished),
+> scenes, full input, 2D graphics and text, assets, audio, collision and tilemaps (built in code or drawn in
+> Tiled),
 > `.3dsx` and `.cia` packaging, the `nnh` tool, NNH Link, and test scripts that drive a game on the
 > console from the PC. See [docs/ROADMAP.md](Roadmap).
 
@@ -29,7 +30,8 @@ int main() {
 ## Goals
 
 - **Small, well-documented API**: every public function documents cost, lifetime and platform notes.
-- **Fast builds**: editing a game file rebuilds in about a second, on PC and for 3DS.
+- **Fast builds**: editing a game file rebuilds the simulator in under 2 s and the `.3dsx` in under 5 s
+  (measured in the [ROADMAP](Roadmap)).
 - **Simulator**: the game runs as a desktop app with both screens, enforcing 3DS limits.
 - **Tests on the console**: scripts press buttons, touch, take screenshots and check the log, the same in
   the simulator and on a 3DS ([guide](Guide-Testing-On-The-Console)).
@@ -46,7 +48,8 @@ See [docs/guides/getting-started.md](Guide-Getting-Started).
 
 - Guides: [getting started](Guide-Getting-Started), [the nnh tool](Guide-Nnh-Tool),
   [testing on the console](Guide-Testing-On-The-Console), [debugging on the 3DS](Guide-Debugging-On-3ds),
-  [NNH Link](Guide-Nnh-Link), [distributing your game](Guide-Packaging)
+  [NNH Link](Guide-Nnh-Link), [distributing your game](Guide-Packaging),
+  [levels in Tiled](Guide-Levels)
 - API reference: [docs/api/](https://github.com/rafarvns/nnhge/tree/main/docs/api)
 - Architecture (event bus + scenes, patterns, structure, decisions): [docs/architecture/](https://github.com/rafarvns/nnhge/tree/main/docs/architecture)
 - How we work (Spec-Driven Development, TDD, SOLID, constitution): [docs/process/](https://github.com/rafarvns/nnhge/tree/main/docs/process)

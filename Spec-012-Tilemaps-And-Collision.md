@@ -3,8 +3,9 @@
 
 # Spec 012: Tilemaps and collision
 
-Status: approved (2026-11-21, with every proposed answer below; amended the same day: code first, Tiled optional —
-NNHGE has no editor, so everything works through the C++ API)
+Status: implemented (2026-11-22; T7.4, the console run of `level.nnhs`, is still pending with the
+maintainer — see [tasks.md](Spec-012-Tilemaps-And-Collision-Tasks)). Approved 2026-11-21, with every proposed answer
+below; amended the same day: code first, Tiled optional — NNHGE has no editor, so everything works through the C++ API
 Author: NNHGE maintainers · Date: 2026-11-21
 Depends on: [spec 004](Spec-004-2d-Graphics) (textures, draws, layers, cameras),
 [spec 007](Spec-007-Assets-And-Romfs) (assets and build-time conversion), [spec 002](Spec-002-Core-Foundation)

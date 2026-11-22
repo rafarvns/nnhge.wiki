@@ -79,7 +79,9 @@ nnh_add_game(mygame
     ICON icon.png)   # optional, 48x48
 ```
 
-and `add_subdirectory(mygame)` it from the top-level `CMakeLists.txt`. A standalone project template
+and `add_subdirectory(mygame)` it from the top-level `CMakeLists.txt`. Images, sounds and levels go in an
+assets folder (`ASSETS assets`, [api/assets.md](API-Assets)); levels can be drawn in Tiled
+([Levels in Tiled](Guide-Levels)) or built in code ([api/tilemap.md](API-Tilemap)). A standalone project template
 (engine as a dependency) comes with the `nnh` CLI. To give it to players — a `.3dsx`, or a `.cia` with
 a banner for the HOME Menu, installed over the network with FBI — see
 [Distributing your game](Guide-Packaging).
