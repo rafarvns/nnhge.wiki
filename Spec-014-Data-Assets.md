@@ -4,7 +4,7 @@
 # Spec 014: Data assets
 
 Status: approved (2026-11-22, maintainer pre-approved recommendations: every open question below is answered with
-the recommended answer); implemented (console check pending; Linux fuzz/probe pending) — see the [tasks](Spec-014-Data-Assets-Tasks)
+the recommended answer); implemented (T8.4 passed on the Old 3DS XL and T9.1 on VM 120, 2026-11-22) — see the [tasks](Spec-014-Data-Assets-Tasks)
 Author: NNHGE maintainers · Date: 2026-11-22
 Depends on: [spec 007](Spec-007-Assets-And-Romfs) (assets folder, paths, build-time conversion),
 [spec 002](Spec-002-Core-Foundation) (`Result`, memory tags, logs, `nnh::fs`), decision D27 (`nnh-assetc`, the
