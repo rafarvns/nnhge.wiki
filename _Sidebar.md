@@ -118,3 +118,6 @@
 - [Plan 014: Data assets](Spec-014-Data-Assets-Plan)
 - [Spec 014: Data assets](Spec-014-Data-Assets)
 - [Tasks 014: Data assets](Spec-014-Data-Assets-Tasks)
+- [Plan 015: Tweens and timers](Spec-015-Tweens-And-Timers-Plan)
+- [Spec 015: Tweens and timers](Spec-015-Tweens-And-Timers)
+- [Tasks 015: Tweens and timers](Spec-015-Tweens-And-Timers-Tasks)
