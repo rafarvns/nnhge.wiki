@@ -11,6 +11,7 @@
 - [NNH Link: build and run from the console](Guide-Nnh-Link)
 - [The `nnh` tool](Guide-Nnh-Tool)
 - [Distributing your game](Guide-Packaging)
+- [Testing on the console](Guide-Testing-On-The-Console)
 
 **API reference**
 
