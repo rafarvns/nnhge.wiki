@@ -25,7 +25,7 @@
 - [audio — sound effects, music and the mixer](API-Audio)
 - [build — build flavors](API-Build)
 - [camera — camera helpers: follow, dead zone, limits, shake, zoom, two screens](API-Camera)
-- [collision — boxes and grids](API-Collision)
+- [collision — boxes, grids, layers and queries](API-Collision)
 - [data — typed game data in text files](API-Data)
 - [debug — debug text](API-Debug)
 - [events — publish and subscribe](API-Events)
