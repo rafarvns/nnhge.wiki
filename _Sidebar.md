@@ -136,4 +136,6 @@
 - [Plan 018: Camera helpers](Spec-018-Camera-Helpers-Plan)
 - [Spec 018: Camera helpers](Spec-018-Camera-Helpers)
 - [Tasks 018: Camera helpers](Spec-018-Camera-Helpers-Tasks)
+- [Plan 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries-Plan)
 - [Spec 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries)
+- [Tasks 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries-Tasks)
