@@ -144,4 +144,6 @@
 - [Plan 020: Entities, tags and object pools](Spec-020-Entities-Plan)
 - [Spec 020: Entities, tags and object pools](Spec-020-Entities)
 - [Tasks 020: Entities, tags and object pools](Spec-020-Entities-Tasks)
+- [Plan 021: Prefabs](Spec-021-Prefabs-Plan)
 - [Spec 021: Prefabs](Spec-021-Prefabs)
+- [Tasks 021: Prefabs](Spec-021-Prefabs-Tasks)

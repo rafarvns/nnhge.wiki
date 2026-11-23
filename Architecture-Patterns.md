@@ -18,6 +18,7 @@ here once accepted.
 | **Bridge (link-time)** | `engine/core/contract/nnh/platform/*.hpp` + one backend per target | Core depends on an interface; the backend is chosen by the build, so there is no `virtual` cost. |
 | **RAII handles** | `Subscription`, textures, sounds | Resources and subscriptions are released automatically; no manual cleanup lists. |
 | **Object Pool** | bullets, particles, entities: `<nnh/pool.hpp>` ([api/pool.md](API-Pool)) and `<nnh/entities.hpp>` ([api/entities.md](API-Entities)), spec 020, D35 | No heap allocation per frame; predictable memory on 3DS. |
+| **Prototype** | prefabs: `<nnh/prefabs.hpp>`, spec 021, D36 (design: [plan 021](Spec-021-Prefabs-Plan)) | A kind of thing is declared once, by name, as component values (variants flattened from a base) and spawned by copying them: no spawn function per kind, levels name what to spawn. |
 | **Command** | input actions (later) | Map buttons to actions, enable remapping and replays. |
 
 ### Example: Bridge without virtual
