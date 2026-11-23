@@ -139,4 +139,6 @@
 - [Plan 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries-Plan)
 - [Spec 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries)
 - [Tasks 019: Collision layers and queries](Spec-019-Collision-Layers-And-Queries-Tasks)
+- [Plan 020: Entities, tags and object pools](Spec-020-Entities-Plan)
 - [Spec 020: Entities, tags and object pools](Spec-020-Entities)
+- [Tasks 020: Entities, tags and object pools](Spec-020-Entities-Tasks)
