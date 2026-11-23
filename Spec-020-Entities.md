@@ -3,7 +3,7 @@
 
 # Spec 020: Entities, tags and object pools
 
-Status: approved (2026-11-23, by the maintainer: every open question below takes its recommended answer)
+Status: implemented (2026-11-23; approved 2026-11-23 by the maintainer) — console T10.2 and Linux T9.1 pending
 Author: NNHGE maintainers · Date: 2026-11-23
 Depends on: [spec 002](Spec-002-Core-Foundation) (asserts, logs, `Result`, tagged memory, profiling),
 [spec 001](Spec-001-Event-Bus-And-Scenes) (scenes; the event bus for the game's own events) and the scene
