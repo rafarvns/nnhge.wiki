@@ -151,3 +151,4 @@
 - [Spec 022: Scene tree and transforms](Spec-022-Scene-Tree-And-Transforms)
 - [Spec 023: Scene transitions](Spec-023-Scene-Transitions)
 - [Spec 024: Particles](Spec-024-Particles)
+- [Spec 025: Pathfinding on grids](Spec-025-Grid-Pathfinding)
