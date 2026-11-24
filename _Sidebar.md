@@ -37,6 +37,7 @@
 - [log — logging](API-Log)
 - [math — 2D value types](API-Math)
 - [memory — tagged allocations, stats, budgets](API-Memory)
+- [pathfinding — paths on grids](API-Pathfinding)
 - [pool — object pools with generational handles](API-Pool)
 - [prefabs — named prototypes of entities](API-Prefabs)
 - [profile — frame profiler](API-Profile)
