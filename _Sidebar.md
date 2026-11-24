@@ -43,6 +43,7 @@
 - [prefabs — named prototypes of entities](API-Prefabs)
 - [profile — frame profiler](API-Profile)
 - [result — recoverable errors](API-Result)
+- [saves — save data with versions](API-Saves)
 - [scene — scenes and the scene stack](API-Scene)
 - [PC simulator](API-Simulator)
 - [system — capabilities and system info](API-System)
