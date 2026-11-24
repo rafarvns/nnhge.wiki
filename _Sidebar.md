@@ -50,6 +50,7 @@
 - [tilemap — maps of tiles, objects and properties](API-Tilemap)
 - [time — clock, frame delta, fixed timestep](API-Time)
 - [transform — 2D transforms as deterministic values](API-Transform)
+- [transition — scene transitions: fades, wipes, splits, blinds, irises, loading](API-Transition)
 - [tween — easings, tweens, sequences and timers](API-Tween)
 
 **Architecture**
