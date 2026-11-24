@@ -3,7 +3,8 @@
 
 # Plan 021: Prefabs
 
-Status: approved (2026-11-23 by the maintainer, with the plan's six decisions as recommended)
+Status: implemented 2026-11-23, console check (T10.2) pending · approved 2026-11-23 by the maintainer, with the plan's
+six decisions as recommended
 Spec: [spec.md](Spec-021-Prefabs) · Tasks: [tasks.md](Spec-021-Prefabs-Tasks) · Decision D36 ([decisions.md](Architecture-Decisions))
 Uses spec 020 (worlds, kinds, `ComponentDesc`, tags, handles, quarantine, `SmallFunction` hooks; D35), spec 002
 (asserts, logs, `Result`, tagged memory, profiler), spec 012 (`Tilemap`, `MapObject`, `Properties`; the converter and
@@ -643,3 +644,365 @@ No constitution exception is requested. D36 is new (see [decisions.md](Architect
 gets a dated note (an entities-internal reservation for prefabs, no public change); the patterns page gains the
 Prototype row. One AC-7 target is flagged at risk and keeps the spec's measurement-with-margin fallback; the spec's
 memory expectation is corrected above.
+
+## Stage 0 results
+
+Measured 2026-11-23 on the maintainer's Windows machine (WinLibs GCC, devkitARM), at `fda2e9e`, before any spec 021
+change. Scripts in `build/ref-021/` (not committed).
+
+- `hello` sizes (`size`, text / data / bss): pc-release `hello.exe` 130 572 / 22 020 / 211 696; pc-debug 198 464 /
+  26 756 / 214 352; 3ds-release `hello.elf` 201 012 / 28 352 / 106 680 (`.3dsx` 246 400 bytes); 3ds-dev `hello.elf`
+  217 728 / 32 872 / 109 288 (`.3dsx` 267 844). `nm -C` lists saved as `build/ref-021/hello.{pc,3ds}.nm` (2966 and
+  1364 symbols). All equal spec 020's final numbers.
+- `.text` of 3ds-release ELFs: `platformer.elf` 350 048, `entities.elf` 271 024.
+- Build times (3 runs, `btime.sh`): edit `examples/entities/arena.cpp` → simulator (pc-debug) 2.49, 2.03, 1.97 s;
+  → `.3dsx` (3ds-release) 4.78, 4.79, 4.91 s; clean `nnh_core` (pc-debug, parallel) 7.9 s.
+- Header cost (`hcost.sh`, `g++ -std=c++20 -fsyntax-only` of a one-line TU, 6 runs): `<nnh/entities.hpp>` 8555
+  preprocessed lines, 0.45–0.53 s.
+- 3ds-dev disassembly (`fcount.py`, whole functions, slow paths included; the stage 1 guard): `World::spawn()` 109
+  instructions (2 stack accesses, no call on the common path), `detail::world_add` 143 (2 stack accesses). Spec 020's
+  common-path counts (`spawn` ≈ 65, `world_add` ≈ 92) are the same code. `bench.o` of `examples/entities` saved
+  (`dis0/bench_entities.dis`): its inline `get`/`Storage::get`/`each`/pool paths don't include anything stage 1 touches.
+- T0.2: reference screenshots in `build/ref-021/ref/`: `hello`, `sprites`, `scenes` at 30, `camera`
+  (`CAMERA_DEMO=zoom1`) and `queries` (`QUERIES_DEMO=all`) at 30, `entities` (showcase) at 30, platformer
+  `PLATFORMER_DEMO=bench` at 90 (top screen compared), level 1 at 90, `PLATFORMER_DEMO=replay` at 312 and at 64 (the
+  first sparkles). `compare.sh` retakes them into `now/`: all identical twice.
+- T0.3: ctest pc-debug 265/265 (`platformer_replay_matches_script`, `entities_self_check_pc` → `entities: PASS
+  C8FB9A41`), pc-release 257/257; `level.nnhs --pc` → `nnh: PASS (79 lines, frames 1-1553)` with
+  `replay: done 900 frames sum B2418A28: 60 Hz PASS`; `entities/tests/check.nnhs --pc` → `nnh: PASS (112 lines)`.
+  `nnh_tests` 2199 tests; `kMaxTests` 4096: no change needed.
+
+## Stage 1 results
+
+- **T1.1** `take_entity(w, slot)` and `attach_component(w, kind, entity, record, slot)` are inline in
+  `world_internal.hpp`; `World::spawn()` and `world_add()` call them. The 3ds-dev disassembly of `world_add` is
+  byte-identical to stage 0's (143 instructions); `World::spawn()` differs by one operand order (`cmp r0, ip` for
+  `cmp ip, r0`), still 109 instructions; `bench.o` of `examples/entities` identical. So spec 020's T7.6 common paths
+  (`world_add` ≈ 92, `spawn` ≈ 65) and console numbers stand.
+- **T1.2/T1.3** `src/entities/entities_internal.hpp` (`world_kind_of`, `ReserveRefusal`, `world_reserve`,
+  `world_component`) and `world_reserve.cpp` (61 lines). `world_reserve` finds every free slot first (`find_free`
+  only moves a hint past full words), then takes them with the shared helpers and writes the tags into the new record;
+  extra tags past the world's `tags_per_entity` are dropped (the prefab module asserts before). 3ds-dev: 264
+  instructions in all (21 stack accesses, mostly the slow paths' saves; the common path is read in T7.6).
+- Tests: `tests/entities/test_world_reserve.cpp` (10): `world_kind_of` on 3 and 32 kinds (= `kind_index<T>`, empty
+  world and null id → −1), `world_component`, the twin-world sequences (20 seeds × 2000 operations of spawns with
+  0–3 kinds in any order and 0–2 tags, destroys, removes, flushes, clears and spawns inside `each`, on kinds of 48 /
+  30 / 12 so full kinds and full worlds happen; every record word, bitmap, counter, owner and component byte compared
+  after each operation), a reservation inside a remove hook, and the refusals `Empty`, `WorldFull` (spawn miss + 1),
+  `KindFull` (the first full kind in call order, its misses + 1), `Clearing` (no counter), each leaving the rest of
+  the world byte-identical.
+- T1.4: ctest pc-debug 265/265, pc-release 257/257; 3ds-release and 3ds-dev without a warning; `nnh_tests` 2209;
+  `hello` sizes and `nm` lists equal stage 0's; `level.nnhs --pc` PASS (`B2418A28`), `entities/tests/check.nnhs --pc`
+  PASS (`C8FB9A41`).
+
+## Stage 2 refinements and results
+
+- **Files** as planned: `include/nnh/prefabs.hpp`, `include/nnh/detail/prefab_values.hpp` (`KindId`/`kind_id<T>()`,
+  `ComponentValue`/`component_value<T>()`, `Placement`/`place<C, M>()`, the copy/destroy function templates,
+  `distinct_types<T...>()`), `src/prefabs/prefab_internal.hpp` (`PrefabEntry`, `PrefabRecord`, `PrefabBlock`,
+  `PrefabPlan`, `PrefabAccess`, log channel and memory tag `prefabs`), `library_layout.{hpp,cpp}`,
+  `library_create.cpp`, `library_find.cpp`, `library_add.cpp`, `prefab_flatten.cpp`, `library_queries.cpp`.
+- **Overload resolution of `add` and `spawn_with`.** The variadic forms are constrained (`requires`) to class types
+  that are not `ComponentValue` (and, for the first `spawn_with` form, not `Vec2`), so `add(name, options, list, n)`
+  and `spawn_with(world, p, at_ptr, list, n)` always pick the array forms. Consequence (documented): a prefab value
+  must be a class type (`int` alone is not a component value; wrap it in a struct).
+- **Duplicate override types** are a `static_assert` through `detail::distinct_types<T...>()`.
+- **Placement checks:** a placement member past its component's end is `InvalidArgument` when the component's value
+  is the registration's own (the size is known there); `place()` can't produce one anyway.
+- **Records** are 72 bytes on the 3DS and 80 on 64-bit hosts, entries 16 / 32, as planned (`static_assert`-like
+  checks in `test_library_layout.cpp`); the plan's example (128 prefabs × 4 values of 16 bytes) is 26 624 bytes plus
+  the header on the 3DS.
+- **Stamps** come from a counter in `library_create.cpp` (1..65 535, wrapping to 1).
+- Tests (`tests/prefabs/`, 32): `test_library_layout` (5), `test_library_create` (6), `test_names` (6: FNV vectors,
+  1000 names, the three `find` forms, `"costarring"`/`"liquid"` — a real FNV-1a 32 collision — refused, names found
+  on a shared slot and across the table's wrap-around, a full library of 128), `test_add` (10: order, tags, placement,
+  hook, `Counted` balance, each refusal with the block's hash unchanged, alignment, the array form), `test_queries` (5).
+- T2.6: a TU including only `<nnh/prefabs.hpp>` pulls 59 headers, none of tilemap, data, collision, tween,
+  animation, gfx, pool or a standard container (`build/ref-021/inccheck.sh`); 8919 preprocessed lines, 0.44–0.49 s
+  (`<nnh/entities.hpp>` 8555 lines, 0.47–0.49 s in the same session). ctest pc-debug 265/265, pc-release 257/257;
+  3ds-release without a warning; `nnh_tests` 2241; `hello` sizes and `nm` lists equal stage 0's.
+
+## Stage 3–4 refinements and results
+
+- **Variants** (`prefab_flatten.cpp`): the base's entries keep their positions (so an inherited placement's entry
+  index stays valid); an own value of a base kind replaces that entry, the others are appended in call order; the
+  base's tags come first, then the own ones with duplicates dropped; the hook chain links to the nearest base with a
+  hook of its own (`hook_base`), its length counts every hook in it. A placement given by a variant for an inherited
+  kind can't be size-checked (inherited values' sizes aren't stored); `place()` makes valid offsets anyway.
+- **The reservation's interface changed inside the entities module** (still internal, no public change):
+  `world_reserve` writes each reserved component's **address** (`void** components`) instead of its slot number (the
+  prefab module only needs addresses: no `world_component` call per copy), and reports
+  `ReserveRefusal::TagsDropped` when it kept fewer tags than asked (the prefab module asserts on it; Release keeps the
+  first ones). `world_kinds_of(world, first_id, stride, count, out)` resolves a prefab's entries in one call (straight
+  compares for the first four kinds, then a scan) instead of one `world_kind_of` call per entry.
+- **Spawn** (`prefab_spawn.cpp`, 190 lines): checks (empty library, null or foreign prefab, empty world), the entries'
+  kinds in one call, overrides matched to entries (a kind twice asserts, the second ignored; an override-only kind is
+  appended after the entries), the position check, one `world_reserve`, then per entry `destroy` (types with a
+  destructor) and `copy` from the stored value or the override, the override-only kinds, the placement member, the
+  spawn counter, the hook chain base first. Refusals: clearing → null, nothing counted; a full capacity → a library
+  miss (and the world's own counter, inside the reservation), `WhenFull::Assert` logs `spawn of prefab "<name>": ...`
+  (`#<index>` in Release) and asserts; a kind the world doesn't store → a miss and an assert whatever `WhenFull` says.
+- **A library destroyed inside its own hook**: the destructor and move-assignment report it before changing anything
+  (Debug stops there with the block still the library's); Release marks the block doomed, the chain stops, and the
+  outermost spawn frees it.
+- Tests: `test_variants` (10), `test_spawn` (8: twin worlds byte-identical, lowest free and quarantined slots, only the
+  prefab's kinds and tags, no event with the engine shut down, spawns inside `each` and from a remove hook, several
+  libraries and worlds, `Counted`), `test_overrides` (5), `test_placement` (4), `test_spawn_hooks` (5),
+  `test_all_or_nothing` (7), `test_prefab_misuse` (3: the misuse list; 100 000 spawns/destroys with no allocation and
+  no log line; the library destroyed from its own nested hook). `test_world_reserve` gained the address and
+  dropped-tag case and `world_kinds_of`.
+- Stage ends: ctest pc-debug 265/265, pc-release 257/257 (prefab tests in both: the Release paths of every misuse),
+  3ds-release without a warning; `nnh_tests` 2285; `hello` sizes and `nm` equal stage 0's; `level.nnhs --pc` PASS
+  (`B2418A28`), `entities/tests/check.nnhs --pc` PASS (`C8FB9A41`). (One stage-3 run's pc-debug links failed with
+  "ld: memory exhausted" while another build was running on the machine; the rerun was clean.)
+
+## Stage 5 refinements and results
+
+- **Fixture** `tests/data/maps/good_prefabs.tmj`, written by `make_fixtures.py` (`prefab_map()`): layer `things` with
+  a `coin` rectangle (`value` 5), a `coin` point, a `walker` point, a `walker` whose `prefab` is `flying_walker`, a
+  `door`, a `spawn` point, an object with an empty type, object 12 `"coin"` with `prefab` = `coinn`, object 13 with an
+  int `prefab`; layer `more` with one `coin`. Converted for `nnh_tests` (`good_prefabs.nnhmap`) and checked by the
+  ctest `map_convert_accepts_good_prefabs`.
+- **Map objects** (`prefab_map.cpp`, 112 lines): an object with any `prefab` property is explicit (a non-string one is
+  the level error `object <id> "<name>" (layer <layer>): property "prefab" is not a string`); the type → prefab
+  lookup is memoised per call by the type string's pointer (`detail::TypeCache`, tested directly with equal text at
+  two pointers). The level error's text is also the assert's message, so a Debug run's last line names the object.
+  **Refinement:** a map object whose prefab has **no placement member** spawns without a position and without an
+  assert (its hook still gets the position in `SpawnInfo`); from code, a position without a placement member still
+  asserts. `check_map_objects` counts nothing in the library's stats.
+- **Data values** (`test_data_values.cpp`): one prefab per `Enemy` of spec 014's test game (`enemies/bat`,
+  `enemies/goblin`), plus a `Health` struct converted from it; spawned components equal `data::load`'s bytes; the
+  fake platform's `fs_calls` and `asset_reads` don't move while spawning.
+- **Self-check** (`examples/prefabs/check_kinds.hpp`, `self_check_defs.cpp` (the hand table), `self_check_sides.{hpp,
+  cpp}` (`Side<true>` through the library, `Side<false>` by hand, the same hook code), `self_check.{hpp,cpp}`). The
+  kinds' "no padding" is asserted by sizes (`std::has_unique_object_representations` is false for float members).
+  The hand side decides "room" exactly as the world does: a kind has a free slot iff live + quarantined < capacity,
+  and live + quarantined = (live at the last flush) + (slots taken since): both sides keep that count, so the hand
+  side's all-or-nothing matches the reservation without reading engine internals. Each step compares the result
+  words, the sides' running sums (every handle a spawn or hook returned, every visit) and their miss counts; every
+  1000 steps and after each clear, a full-state hash (live handles and tags, each kind's live slots, owners and bytes).
+  Reached: 27 419 spawns, 3152 misses (kinds B and E full), 4006 spawns from hooks, 510 copies destroyed by their own
+  hook, 1567 spawns from D's remove hook, 23 392 overrides, 8801 positions, 25 clears, 180 642 visits, 75 state
+  checks, 661 live at most. A one-value mistake in the hand table fails at step 1000. **Golden `0x7BB7901E`**
+  (checkpoints `3EBCC2FD`, `821C8B95`, `CC194CA2`, `C8360424`, `7BB7901E`), pc-debug and pc-release.
+- **Fuzz** `tests/fuzz/fuzz_prefab_ops.cpp`: every 4 bytes are one self-check operation (`PrefabsSelfCheck::apply`);
+  mini-fuzz `prefab_ops_target_survives_random_inputs` (100 inputs up to 8 KiB), libFuzzer `fuzz_prefab_ops` with
+  `NNH_BUILD_FUZZERS`. The self-check's sources are compiled into `nnh_fuzz_targets` (which `nnh_tests` links).
+- T5.6: ctest pc-debug 266/266, pc-release 258/258; 3ds-release without a warning; `nnh_tests` 2305; `hello` sizes and
+  `nm` equal stage 0's; `compare.sh` every reference identical; `level.nnhs --pc` and `entities/check.nnhs --pc` PASS;
+  `linkcheck.sh` (3ds-release objects): no prefab object refers to a data symbol, only `prefab_map.o` refers to tilemap
+  symbols, and no other object refers to `prefab_map`'s functions.
+
+## Stage 6 refinements and results
+
+- **Files**: `examples/platformer/level_prefabs.{hpp,cpp}` (`level::LevelPrefabs{library, coin, turret, spark}`,
+  `create_level_prefabs(TweenSet*)`, `kSparkFadeFrames`): `coin` = `Body{{0, 0, 12, 12}, kCoin}` (placement
+  `&Body::box`) + `Coin{1}`, tag `coin`, hook `value ← get_int("value", 1)`; `turret` = `Body{{0, 0, 16, 16}, kEnemy}`
+  (placement `&Body::box`) + `Turret{}`, tag `turret`; `spark` = `Spark{{}, 1, {}}` (placement `&Spark::position`) +
+  `Velocity{}`, tag `fx`, hook starting the fade. The stored boxes have a size (12 × 12, 16 × 16) instead of the plan's
+  `{}` so code spawns (the tests) get a sensible box; every map coin and turret is a rectangle object, whose size the
+  placement writes, so the bytes are unchanged.
+- `LevelPlay` owns the library (a member after the tween set); `spawn_things()` = `clear()`, the player by hand,
+  `spawn_map_objects(world_, map_)`, `coin_count_` from the coin storage. `spawn_coin`, `TurretBook::spawn_turret` and
+  the `strcmp` dispatch are gone; `read_objects()` still reads the spawn point and the doors (skipped types).
+  `Sparkles(world, prefabs)`: `burst` = 4 × `spawn_with(world, spark, at, Velocity{v})`.
+- Tests: `test_level_prefabs.cpp` (3: the prefabs' kinds, tags, values; map coins and a turret equal the old
+  hand-written spawns on a twin world — the turret by members, `Turret` has padding; a sparkle equals the old `burst`'s
+  entity with its fade, frame by frame until it is destroyed — the two tween sets' serials normalised). `test_coins`,
+  `test_turrets`, `test_sparkles` keep every case and expected result, spawning through the library (coins and turrets
+  by override, as map objects place them); "coins past their capacity" now asserts in Debug/Development (the level's
+  library keeps `WhenFull::Assert`) and still leaves the 128 coins alone.
+- **The golden lines are unchanged**: ctest `platformer_replay_matches_script` passes and `level.nnhs --pc` →
+  `nnh: PASS (79 lines, frames 1-1553)` with the unchanged `replay: done 900 frames sum B2418A28: 60 Hz PASS` (two runs
+  right after heavy builds reported `60 Hz FAIL` with the same `B2418A28` — a host frame-time spike, `bonus worst 41.7
+  ms, missed 1/299`; three later runs: PASS). `compare.sh`: level 1 at 90, the replay at 64 and 312 and the bench
+  identical. ctest pc-debug 266/266, pc-release 258/258; 3ds-release without a warning; `nnh_tests` 2308; `hello`
+  unchanged.
+
+## Stage 7 refinements and results
+
+- **Files** as planned except: `art/make_art.py` writes only the 4-tile `assets/tiles/room.png` (floor, wall, door, rug)
+  and `art/make_room.py` the room (`assets/rooms/room.tmj`, 25 × 15 tiles, 15 objects); the self-check is split into
+  `check_kinds.hpp`, `self_check_defs.cpp`, `self_check_sides.{hpp,cpp}` and `self_check.{hpp,cpp}` (stage 5); there is
+  no separate `components`/`tags` source (headers only). `PREFABS_DEMO` = `showcase` (default) | `check` | `bench`.
+- **The room** (`room.{hpp,cpp}`): 64 entities, 2 tags each; kinds Body (`Rect box` — the placement member — and a
+  colour), Walker (16: the kind whose budget the touches exhaust), Bob (remove hook kills its tween), Coin, Stats. The
+  library (`WhenFull::Miss`): `walker`, `flying_walker` (variant: + Bob, a faster Walker in place, tag `flying`, hook
+  starting a yoyo tween through a handle-capturing setter), `coin` (hook: `value` from the object, gold when > 1), and
+  the roster (`roster.cpp`: one prefab per `assets/enemies/*.enemy` — beetle, golem, imp, wisp — named
+  `enemies/<name>`). `~Room()` clears the world before the tween set goes (members go in reverse order).
+- **Log lines**: `map: spawned 14 skipped 1 unknown 0 misses 0` (logged in frame 0, before a script can read it: the
+  script expects it after its restarts), `selected: <name> kinds <list> tags <list>`, `spawned: <name> slot n gen g at
+  x,y tags a,b`, `missed: <name> (misses N)`. Controls as decision 11.
+- **ctests**: `prefabs_self_check_pc` (`PREFABS_DEMO=check`, 60 frames → `prefabs: PASS 7BB7901E` at frame 26) and
+  `prefabs_check_script_pc` (`nnh run prefabs --pc --no-build --script examples/prefabs/tests/check.nnhs`, the
+  console script played in the simulator; `RESOURCE_LOCK nnh_remote_port`).
+- **Screenshots read back** (the script's, pc-debug): the room (walkers, two flyers lifted over their shadows, five
+  coins and the gold one, the door), the variant spawned by a touch, the beetle and the gold override at the centre,
+  the walker budget's miss on the HUD (`spawns 37 misses 1 entities 23/64`), the self-check's PASS, the bench lines.
+- **PC bench** (pc-dev, x86, two runs; not representative of the console): spawn 0.046–0.048 ms (hand 0.043, ratio
+  1.06–1.11), overrides 0.051 ms, map 0.106–0.108 ms, find 0.028–0.029 ms; all PASS.
+- T7.7: `nnh run prefabs --pc --no-build --script examples/prefabs/tests/check.nnhs` → `nnh: PASS (114 lines, frames
+  1-1389)`, twice (once by hand, once as the ctest).
+
+### Stage 7 ARM pre-check (T7.6)
+
+`arm-none-eabi-objdump -drC` of the 3ds-dev objects (`examples/prefabs/.../bench.o`, `src/prefabs/*.o`,
+`src/entities/world_reserve.o`; devkitARM GCC, `-O2`), common paths counted by hand from the listings
+(`build/ref-021/dis7b/`). Cycles: ≈ 1.9 per instruction (spec 020's console calibration), cache misses aside.
+
+| Hot path | First build | Found | Fixed | After |
+|----------|-------------|-------|-------|-------|
+| `prefab_spawn`, before the reservation (handle, record, empty-world check, one `world_kinds_of` call) | ≈ 65 + the kinds call (≈ 35 for 3 ids) | — | — | ≈ 100 |
+| `world_reserve`, 3 kinds and 2 tags | ≈ 210 (entity `find_free` straight-line ≈ 22, per kind find ≈ 23, per kind take ≈ 25, tags, the addresses) | the plan's ≈ 140 was low: each kind's take is the shared `attach_component` (live, fresh test, owner, slot field, mask) | none (it is exactly `world_add`'s bookkeeping minus its per-call checks) | ≈ 210 |
+| copies, per entry | 16 + the copy function; `b->values` reloaded per entry (the indirect calls could alias it); the override test per entry; a `memset` call clearing `by_entry[]` when overriding | the reload; the per-entry test; the `memset` | values in a local, separate loops with and without overrides, a 32-bit "overridden" mask instead of clearing an array | 14 + the copy (`Body` 8, `Big` 12 — `ldm`/`stm`, `Velocity` 4); no `memset`/`memcpy` |
+| tail (spawns counter, hook test, return) | ≈ 15 | — | — | ≈ 15 |
+| `find(const char*)` | the one-pass hash inlined (GCC turns `× 0x01000193` into 5 shift-adds: ≈ 8 instructions per byte, a dependent chain), then a **call** to the probe (28 instructions) | the call | the probe `always_inline`d into each `find` (49 instructions in all, no call, no stack) | ≈ 9 × 8 + 20 |
+| `spawn_map_objects`, per object | `map.object(i)` out of line (a 40-byte struct through the stack), a `type("prefab")` lookup, the type cache, a `SpawnSource` on the stack, the spawn | — (the tilemap's calls are the plan's risk 2) | — | ≈ 540 with the hook's `get_int` and `get<Coin>` |
+
+No `vmrs`, no `__aeabi_*`, no `memcpy`/`memset` on any of these paths after the fix; spec 020's `World::spawn()` (109)
+and `world_add` (143) are unchanged and `examples/entities`' `bench.o` is byte-identical to stage 0's.
+
+**Expected at the console (T10.2)** — per entity: prefab spawn ≈ 100 + 210 + 14 × 3 + 27 + 15 ≈ 410 instructions,
+hand-written ≈ 65 (`spawn`) + 3 × (92 + ≈ 20 inline) + 2 × 35 (`add_tag`) ≈ 470, `destroy` ≈ 350 in both:
+
+| AC-7 workload | Estimate | Target | Verdict |
+|---------------|----------|--------|---------|
+| 256 prefab spawns + destroys + flush | ≈ 1.3–1.4 ms; hand ≈ 1.45–1.55 ms; ratio ≈ 0.9 | < 2 ms, ≤ 1.25 | PASS expected |
+| the same with an override and a position | ≈ 1.45–1.6 ms (+ the override match ≈ 25, the wrapper's `SpawnSource`, the Rect stores) | < 2.2 ms | PASS expected |
+| 512 map objects | ≈ 2.0–2.6 ms (memory: the map's object and property arrays are walked in order) | < 4 ms | PASS expected, moderate margin |
+| 1000 `find` by run-time name | ≈ 0.40–0.48 ms (≈ 9 × 7 cycles of hash chain + ≈ 40 of probe and loop) | < 0.5 ms | **at risk** (risk 1: unroll the hash, `{index, hash >> 16}` table pairs) |
+
+No result changed: the self-check's `7BB7901E`, spec 020's `C8FB9A41` and the platformer's `B2418A28` hold.
+
+## Stage 10: console run (prepared)
+
+T10.1 on the PC (results in "Stage 10 checks" below): `scripts/dkp.sh cmake --build --preset 3ds-release` and the
+Development builds of the three games, `scripts/dkp.sh cmake --build --preset 3ds-dev --target prefabs_3dsx
+platformer_3dsx entities_3dsx`, without a warning; the T7.6 table still describes the objects; 3ds-release `hello.elf`
+201 012 / 28 352 / 106 680 as in stage 0.
+
+T10.2, on an Old 3DS, nobody touching it after Y. Four runs, each: open the Homebrew Launcher, press **Y**, then on the
+PC (`nnh` builds the Development `.3dsx`, sends it and plays the script; logs and screenshots in `build/logs/`):
+
+1. `build/pc-debug/tools/nnh/nnh run prefabs --script examples/prefabs/tests/check.nnhs` (about 40 s). Expected, as on
+   the PC (pc-debug): `prefabs: self-check started`, `prefabs: 10000 sum 3EBCC2FD`, `20000 … 821C8B95`,
+   `30000 … CC194CA2`, `40000 … C8360424`, `50000 … 7BB7901E`, **`prefabs: PASS 7BB7901E`**;
+   `map: spawned 14 skipped 1 unknown 0 misses 0`;
+   `selected: flying_walker kinds Body,Walker,Bob tags enemy,flying`;
+   `spawned: flying_walker slot 14 gen 1 at 120,64 tags enemy,flying`; `selected: coin kinds Body,Coin tags coin`;
+   `selected: enemies/beetle kinds Body,Walker,Stats tags enemy,roster`;
+   `spawned: enemies/beetle slot 15 gen 1 at 160,100 tags enemy,roster`; `spawned: coin slot 16 gen 1 at 196,116 tags
+   coin`; `selected: walker kinds Body,Walker tags enemy`; `spawned: walker slot 17 gen 1 at 70,40 tags enemy` … slots
+   18–22 at x 100, 130, 160, 190, 220; `missed: walker (misses 1)`; `map: spawned 14 skipped 1 unknown 0 misses 0`
+   (X); `prefabs bench: started`, then `prefabs bench: spawn avg X ms worst Y ms hand H ms ratio R (target < 2.0 ms,
+   <= 1.25) PASS|FAIL`, `prefabs bench: overrides avg … (target < 2.2 ms)`, `prefabs bench: map avg … (target < 4.0
+   ms)`, `prefabs bench: find avg … (target < 0.5 ms)`, and the verdict `prefabs bench: PASS` or
+   `prefabs bench: FAIL (<names>)`; `nnh: PASS (114 lines, …)`. **Expected from the ARM pre-check**: every logic line
+   and the self-check equal the PC's; spawn ≈ 1.3–1.4 ms with a ratio ≈ 0.9, overrides ≈ 1.45–1.6 ms, map ≈ 2.0–2.6
+   ms PASS; `find` ≈ 0.40–0.48 ms, at risk. A FAIL fails the run (`fail-on "prefabs bench: FAIL"`) after every number is
+   logged: record them here; T10.3 then applies the plan's risk 1–3 mitigations, or the maintainer sets the budget from
+   the measurement with margin (AC-7). Read the screenshots `room`, `self-check`, `variant`, `override`, `miss`, `bench`
+   (top and bottom): the same pictures as a `--pc` run's.
+2. `build/pc-debug/tools/nnh/nnh run platformer --script examples/platformer/tests/level.nnhs` (about 40 s). Expected,
+   unchanged since spec 020: `replay: 60 level1 x 121 y 242 coins 1 sum 720BE2BE`, `120 … 0330ACD0`, `180 … BA334AA2`,
+   `240 … 74731BB8`, `300 … 421D79BE`, `360 … 4955DE42`, `420 … CC4B644A`, `480 … 4E9131BA`, `540 … F2718034`,
+   `600 … A8292126`, `660 bonus … D76BB2E3`, `720 … 2AFED843`, `780 … FE036A4F`, `840 … FC1690D6`,
+   `replay: done 900 frames sum B2418A28: 60 Hz PASS`; `nnh: PASS (79 lines, …)`. The level's coins, turrets and
+   sparkles are prefabs now: a different sum here would be the swap's (run 1's self-check covers the module).
+3. `build/pc-debug/tools/nnh/nnh run platformer --script examples/platformer/tests/gate.nnhs` (about 2.5 min).
+   Expected: `bench: PASS 4 layers + 300 sprites, …` (spec 012's gate); `nnh: PASS`.
+4. `build/pc-debug/tools/nnh/nnh run entities --script examples/entities/tests/check.nnhs` (about 45 s). Expected, as
+   in spec 020's third console run: every logic line, `entities: 10000 sum 723FB297` … `100000 sum C8FB9A41`,
+   **`entities: PASS C8FB9A41`**, and `entities bench: PASS` with numbers near spec 020's (each ≈ 0.475, spawn ≈ 1.29,
+   find ≈ 0.144, get ≈ 4.78, storage get ≈ 4.20, pool ≈ 0.441 ms): `spawn()` and `world_add()` now share inline helpers
+   with the reservation, but their 3DS code is the same (T1.4).
+
+## Stage 8 refinements and results
+
+- **T8.2 Release strings**: `scripts/check_release_strings.sh` passes on `build/3ds-release/examples/prefabs/prefabs.elf`
+  and `build/pc-release/examples/prefabs/prefabs.exe`. The module logs only errors (kept in Release by design) and
+  stores no prefab names in Release; nothing to add to the script's list.
+- **T8.3 Code-only games link no tilemap code**: a probe (`build/ref-021/probe/`, not committed: a world, a library,
+  `add`, `spawn(at)`, `spawn_with`, `find`) built as a 3ds-release game: its `nm -C` has no `nnh::Tilemap`,
+  `nnh::Properties`, `load_tilemap`, `prefab_map` or `map_objects` symbol (the only "tilemap" match is the log channel
+  `nnh_log_channel_tilemap`, which `hello.elf` has too). `linkcheck.sh` holds.
+- **T8.4 Opt-in and regression**: `hello` sizes and `nm` lists equal stage 0's on PC and 3DS; `compare.sh` every
+  reference identical; every example's console script passes with `--pc` (actions, animation, camera, data, entities,
+  foundation ×2, input, platformer `gate`, `level`, `zoom_gate`, prefabs, queries, tweens). `.text` (3ds-release):
+  `platformer.elf` 350 048 → 360 904 (+10.9 KB: the prefab module's registration, spawn and map code), `prefabs.elf`
+  343 236 (3ds-dev 364 400), `entities.elf` 271 024 (unchanged).
+- **Build times** (3 runs, same session): an `examples/prefabs/room.cpp` edit → simulator 2.13–2.30 s, `.3dsx`
+  5.04–5.13 s; `examples/prefabs/roster.cpp` 2.05–2.28 s / 4.73–4.92 s; the reference `examples/entities/arena.cpp`
+  2.05–2.09 s / 4.88–4.99 s (stage 0: 1.97–2.49 s / 4.78–4.91 s). The edit is link-dominated; `room.cpp` costs ≈ 0.1–
+  0.2 s more because `room.hpp` brings `<nnh/tilemap.hpp>` (gfx, collision) and `<nnh/tween.hpp>`, not because of the
+  prefab header (`<nnh/prefabs.hpp>` 8919 preprocessed lines, 0.49–0.51 s against `<nnh/entities.hpp>`'s 8555 lines,
+  0.44–0.48 s: within the plan's 0.05 s). **Refinement:** the registrations and their hooks moved from `room.cpp` to
+  `room_prefabs.cpp` (load-time code with the tween lambdas apart from the per-frame code), which took ≈ 0.1 s off the
+  `room.cpp` edit. The `.3dsx` edit sits at constitution III's 5 s line on this machine, as `examples/entities` does.
+
+## Mutation testing
+
+109 hand mutants (`build/ref-021/mutants.py`, applied one at a time by `build/ref-021/mutate.py`: rebuild `nnh_tests`,
+run all of it, restore the file) of the spawn (31: checks, kinds, overrides and their mask, both copy loops, extra kinds,
+placement, the hook chain and its order, counters, the doomed library), the reservation and the kind lookups (12), the
+shared bookkeeping helpers (3), flattening (13), registration (13), `find` and the hash (5), queries (4), `record_of`,
+the type cache, the layout and creation (10), map objects (10), the header's templates (4) and the platformer's
+prefabs (4): **99/109 killed** on the first run (pc-debug).
+
+- **Pre-empted before the run** (two tests written from reading the code, not from a survivor):
+  `an_added_kind_replaces_its_slots_value_and_balances` (an override-only kind's slot `T{}` destroyed before the copy)
+  and "misuse is not a miss" in `prefab_misuse_list_asserts_or_is_harmless`.
+- **Test gaps, closed** (6): the null-id guard of `world_kinds_of` (a world of fewer than four kinds has null spare
+  ids), the entry and value-byte capacities off by one entry or four bytes (the old test hit the byte limit first), an
+  alignment check with a valid copy function (the old test's value also lacked one), the destructor's own doomed check
+  (the test destroyed the library by move-assignment, which checks first), and the map's unknown counter before the
+  assert. New tests: `world_kinds_of_maps_a_strided_list_of_ids` (extended),
+  `add_refuses_one_entry_or_a_few_bytes_past_a_capacity`, `add_refuses_a_value_with_a_bad_alignment`,
+  `deleting_a_library_from_its_own_hook_asserts_or_is_freed_by_the_spawn`, and a counter check in
+  `an_unknown_explicit_prefab_is_a_logged_level_error_that_asserts`. All six killed in round 2.
+- **Release-path** (2): the doomed block never freed (`sp1`), and a non-string `prefab` treated as an empty name
+  (`ma8`): only observable where asserts are compiled out; both killed in pc-release (`mutants_rel.py`).
+- **Equivalent** (2): `check_values` without its "more than 32 values" check (flattening refuses the 33rd entry before
+  any array is indexed); a map object with an empty type looked up instead of skipped (no name hashes to FNV-1a's empty
+  value in practice: only a cache lookup more).
+
+Final: **107/109 killed**, 2 equivalent; every source restored (`git status` clean for `engine/` and `examples/`
+after each round).
+
+## Stage 9: Linux checks (left to the lead)
+
+Not run in this session (VM 120 is the lead's). On `nnhge-build`, with GCC 13, GCC 14 and clang 18 (ASan/UBSan):
+`nnh_tests` and ctest pass, and these tests hold their values unchanged (they are assertions):
+`the_prefabs_self_check_reaches_the_golden_checksum` (`0x7BB7901E`; checkpoints `3EBCC2FD`, `821C8B95`, `CC194CA2`,
+`C8360424`) and `prefab_spawns_equal_the_hand_written_calls_over_the_whole_script`, the twin-world tests
+(`test_spawn`, `test_overrides`, `test_spawn_hooks`, `test_world_reserve`'s twenty seeded sequences), spec 020's
+`the_entities_self_check_reaches_the_golden_checksum` (`0xC8FB9A41`) and ctest `platformer_replay_matches_script`
+(`B2418A28`), `prefabs_self_check_pc` and `prefabs_check_script_pc` (`PASS 7BB7901E`). ASan/UBSan matter most for the
+`Counted` balance tests (`test_add`, `test_variants`' shared values, `test_overrides`' added kind), the library
+destroyed from its own nested hook (`test_prefab_misuse`, Release path under the Release-flavoured build), hooks that
+destroy their own copy (`test_spawn_hooks`), and `test_data_values` (a 4 KB value block of `Enemy` structs). libFuzzer:
+`fuzz_prefab_ops` (`-DNNH_BUILD_FUZZERS=ON`, clang), 10 minutes; any byte string is valid (every 4 bytes are one
+self-check operation, the prefab side and the hand side compared after each).
+
+## Stage 10 checks (T10.1, on the PC)
+
+`scripts/dkp.sh cmake --build --preset 3ds-release` and `--preset 3ds-dev` (all targets: `prefabs`, `platformer` and
+`entities` included) build without a warning. 3ds-release `hello.elf` 201 012 / 28 352 / 106 680 and 3ds-dev
+`hello.elf` 217 728 / 32 872 / 109 288, as in stage 0. The final 3ds-dev objects (`prefab_spawn.o`, `library_find.o`,
+`world_reserve.o`, `world_spawn.o`, `world_components.o`) disassemble identically to T7.6's: its table still holds.
+The console run itself (T10.2) is the maintainer's: commands and expected lines in "Stage 10: console run (prepared)".
+
+## Stage 11 results
+
+- Docs: `docs/api/prefabs.md` (new); `docs/api/entities.md` (Worlds → prefabs), `docs/api/data.md` (see also: one
+  prefab per data asset), `docs/api/tilemap.md` (objects name prefabs), `docs/guides/levels.md` ("Placing prefabs in
+  Tiled"), `docs/architecture/patterns.md` (Prototype row → the API page), `docs/architecture/decisions.md` (D36
+  implemented, with the refinements), `docs/REFERENCES.md` (Unity, Godot, flecs, Bevy, Tiled, Prototype), `CLAUDE.md`
+  (module paragraph, the prefabs script command), `docs/ROADMAP.md` (Prefabs: implemented, console check pending),
+  `specs/README.md`, the `nnh-architecture` skill's pattern list; spec, plan and tasks marked implemented (console
+  check pending). `docs_tool.py check`: 156 files, 0 broken links. The Old 3DS numbers go into `docs/api/prefabs.md`
+  ("Costs") after T10.2.
+- Final: `nnh_tests` 2312 (pc-debug); ctest pc-debug 268/268, pc-release 258/258; 3ds-release and 3ds-dev without a
+  warning; goldens `C8FB9A41` (entities), `B2418A28` (platformer replay), `7BB7901E` (prefabs); `compare.sh` every
+  reference identical; every example script `--pc` PASS.

@@ -37,6 +37,7 @@
 - [math — 2D value types](API-Math)
 - [memory — tagged allocations, stats, budgets](API-Memory)
 - [pool — object pools with generational handles](API-Pool)
+- [prefabs — named prototypes of entities](API-Prefabs)
 - [profile — frame profiler](API-Profile)
 - [result — recoverable errors](API-Result)
 - [scene — scenes and the scene stack](API-Scene)
