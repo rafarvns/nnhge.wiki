@@ -227,4 +227,5 @@ its step and the asset index (and repacks the `.3dsx`): no C++ compile or link. 
 [examples/data](https://github.com/rafarvns/nnhge/blob/main/examples/data/main.cpp) (a bestiary and shop with a self-check) ·
 [testing on the console](Guide-Testing-On-The-Console) (its check script) ·
 [prefabs.md](API-Prefabs#values-from-data-assets) (one prefab per data asset: a designer adds an enemy by adding a
-file)
+file) · [particles.md](API-Particles#presets-in-text-files) (effect presets: the game's own preset type in its schema,
+turned into a `ParticleDesc`; engine types with constructors such as `FrameTime` aren't data types)
