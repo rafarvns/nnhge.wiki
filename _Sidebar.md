@@ -155,6 +155,8 @@
 - [Spec 023: Scene transitions](Spec-023-Scene-Transitions)
 - [Tasks 023: Scene transitions](Spec-023-Scene-Transitions-Tasks)
 - [Spec 024: Particles](Spec-024-Particles)
+- [Plan 025: Pathfinding on grids](Spec-025-Grid-Pathfinding-Plan)
 - [Spec 025: Pathfinding on grids](Spec-025-Grid-Pathfinding)
+- [Tasks 025: Pathfinding on grids](Spec-025-Grid-Pathfinding-Tasks)
 - [Spec 026: 3D foundation](Spec-026-3d-Foundation)
 - [Spec 027: Save data with versions](Spec-027-Save-Versions)
