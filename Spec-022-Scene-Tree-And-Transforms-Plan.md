@@ -914,3 +914,98 @@ Windows, WinLibs GCC (pc presets) and devkitARM (3DS presets), 2026-11-23, at co
   `prefab_spawn` byte-identical.
 - **Guards**: pc-debug ctest 268/268, pc-release 258/258, `nnh_tests` 2414, 3ds-release and 3ds-dev without a warning,
   `hello` sizes and `nm` unchanged, every reference screenshot identical (T4.9).
+
+### Stage 5 results
+
+- **Goldens (T5.5)**: `kHierarchyCheckGolden` **`23DB5C36`**; checkpoints `D22B93EC` (10 000), `9DB7C5E5` (20 000),
+  `820ED1D5` (30 000), `5ED71B4D` (40 000), `23DB5C36` (50 000); the same in pc-debug and pc-release. The script's
+  reach: 6059 spawns (606 from hooks), 6781 misses (full kinds and worlds), 1719 attaches and 9219 refused `can_attach`
+  answers, 649 detaches, 680 node removals, 462 walks, 86 cascades from remove hooks, 11 clears, 781 passes with 557 209
+  `world_now` comparisons, 61 full-state comparisons, up to 908 live entities and depth 7. A one-value mistake in the
+  hand table (the tower's D value) fails it (12 failed checks).
+- **Refinement (zero signs)**: the root rule computes `map.y.x` as `0 − s·sy` (not `−s·sy`), so the identity's world is
+  exactly `WorldTransform2D{}` and a default `Node` equals `Node(Transform2D{})` byte for byte — found by the self-check
+  (a prefab's stored `Node()` against the hand side's `Node({})`); regression test `node_default_equals_a_node_made_at_the_identity`.
+- **Refinement (`WorldTransform2D` is not an aggregate)**: with `<nnh/transform.hpp>` reachable through
+  `<nnh/prefabs.hpp>`, a braced position `{x, y}` brace-elided into the aggregate `WorldTransform2D` and made existing
+  `gfx::draw(screen, texture, {x, y}, options)` calls ambiguous (the 3DS build of the platformer caught it). A defaulted
+  constructor makes it a non-aggregate (still trivially copyable); test `draw_with_a_braced_position_still_picks_the_vec2_overload`.
+- **Refinement (dispatch)**: spec 021's spawn body is now `detail::prefab_spawn_one` (no-inline, byte-identical to
+  spec 021's `prefab_spawn`: 491 instructions, empty diff), and `detail::prefab_spawn` is a 34-instruction dispatcher
+  (`record_of`, the `child_count` test, a tail call to `prefab_spawn_one` or to the cold `spawn_tree`, which calls
+  `b->tree->spawn`). A first draft put the test inside the body: register allocation moved and the body grew to 516.
+- **Refinement (spawn_under without children)**: `tree_spawn` uses `type_id<Node>()` directly (the block's tree pointer
+  is set only once a prefab with children is registered) and reads tree facts only when the library keeps them;
+  `spawn_under` of a prefab without the node kind is misuse.
+- **Refinement (layout)**: the block header gains five fields at its end; the child entries and tree facts follow the
+  values only when `max_children > 0` (spec 021's layout tests unchanged).
+- **T5.6 fuzz**: `fuzz_hierarchy_ops` (bytes → self-check operations, both sides compared) and `fuzz_transform` (float
+  bits into every function: `sin_cos` range, `is_finite`, the inverse's exponent rule, the pure-translation rule) with
+  mini-fuzz tests in `nnh_tests` and libFuzzer executables under `NNH_BUILD_FUZZERS`.
+- **T5.7**: pc-debug ctest 269/269, pc-release 259/259, `nnh_tests` 2436 (pc-release 2396), 3ds-release and 3ds-dev
+  without a warning, `hello` sizes and `nm` unchanged, every reference screenshot identical; `replay … B2418A28: 60 Hz
+  PASS`, `entities: PASS C8FB9A41`, `prefabs: PASS 7BB7901E`, `tweens: PASS B44CA3F6` (each `--pc` script PASS);
+  `linkcheck.sh`: only `prefab_tree.o` refers to hierarchy code among the prefab objects and no core object names
+  `kPrefabTreeOps` or `tree_spawn`. 3ds-dev: `tree_spawn` 1061 instructions (3 `memset` calls for its stack arrays and 2
+  `vmrs` from the inlined sine: revisited at T7.6), `examples/entities` `bench.o`, `World::spawn`, `world_add`,
+  `world_destroy`, `prefab_map` byte-identical.
+
+### Stage 6 results
+
+- **T6.1/T6.2**: `level::Barrel` and the engine's node kind registered last in `level::create_world` (8 each); the
+  library gains `barrel` (Node + Barrel, tag `barrel`); `turret` gains a stored `Node()`, the child entry
+  `child(barrel)` and the hook `centre_node` (its node at the box's centre; placement stays `&Body::box`, so the collision
+  box's bytes are the old ones: test `a_map_turret_has_a_barrel_child_at_its_centre`). **Refinement**: `TurretBook`
+  keeps its constructor and builds its own `Hierarchy` from the world (no caller change); `barrel_angle(velocity)` maps
+  aim()'s 8 velocities to `k · kQuarterTurn / 2` and `muzzle(tree, barrel)` is
+  `transform_point(world_now(barrel).map, kMuzzle)`; a `Barrel::lit` flag follows the turret's sight. `LevelPlay` holds a
+  `Hierarchy` and calls `propagate()` right after the turrets aim; turrets and barrels are drawn from their world
+  transforms with `art/turret.png` (`art/make_turret.py`: base 16×16, barrel 12×4 with its pivot at the back).
+- **T6.3 replay lines** (pc-debug; pc-dev prints the same 16 lines): every sum changed, the x, y and coins columns did
+  not. Old last line `replay: done 900 frames sum B2418A28`; new `replay: done 900 frames sum E445E8B2: 60 Hz PASS`.
+  New lines: 60 `24157F9E`, 120 `104F45AC`, 180 `F5960502`, 240 `47EEE513`, 300 `E75B36CF`, 360 `4FD2991F`, 420
+  `FF0D0210`, 480 `21A9AEE5`, 540 `E83994ED`, 600 `0789E72C`, bonus 660 `476B2ECD`, 720 `9D8D7F7D`, 780 `6F069DC5`, 840
+  `56B8179C`. ctest `platformer_replay_matches_script` passes; `nnh run platformer --pc --no-build --script
+  examples/platformer/tests/level.nnhs` → `nnh: PASS (81 lines)`. The PC's 60 Hz verdict of the replay is wall-clock and
+  flipped once in each of pc-debug and pc-dev under load (sums identical); the console's verdict is the one that counts.
+- **T6.4**: `gate.nnhs --pc` and `zoom_gate.nnhs --pc` PASS (with the simulator's normal renderer; forcing SDL's software
+  renderer makes the tile gate miss its frames, as before spec 022). New references for level 1 at 90 and the replay at
+  64 and 312 (barrels visible, aimed at the player); the bench's top screen identical. Guards: pc-debug ctest 269/269,
+  pc-release 259/259, `nnh_tests` 2440, 3ds builds without a warning, `hello` unchanged.
+
+### Stage 7 results
+
+- **Example (T7.1–T7.5)**: `examples/hierarchy` — refinement: the ship, walker, cart, picking and HUD code is in
+  `yard.cpp` (logic, 180 lines), `yard_draw.cpp` (drawing and HUD) and `yard_prefabs.cpp` (the five hierarchies), not
+  one file each; the yard's world and tween set are unbound (the yard flushes and updates them in its frame order,
+  `world.flush()` then `propagate()`), art from `art/make_art.py` (`assets/art/yard.png`, 128×32). Screenshots read
+  back: showcase, mirrored walker (frame 300), carried crate, debug draw, cascade, bench. `tests/check.nnhs` (85 lines,
+  a 10-frame wait after every `expect` an input follows) → `nnh: PASS` with `--pc`; its showcase lines:
+  `yard: restarted nodes 12`, `picked: crate slot 10 gen 2 depth 0 at 200,218`, `attached: crate to hand at 200,218`,
+  `dropped: crate at 200,218`, `picked: gun slot 1 gen 2 depth 1 at 104,120`, `destroyed: ship + 3 children`,
+  `detached: 2 children`. ctests `hierarchy_self_check_pc` and `hierarchy_check_script_pc` pass.
+- **PC bench** (pc-dev, WinLibs GCC, offscreen): pass_turn 0.030 ms, pass_move 0.022, world_now 0.087, spawn 0.091
+  (hand 0.070, ratio 1.28), reparent 0.036 ms — `hierarchy bench: PASS`.
+- **T7.6 ARM pre-check** (3ds-dev objects, `dis7/`): `propagate` 584 instructions in all, no call inside the per-node
+  loop (its calls: `tree_of` at entry, the two misuse paths), 2 `pld` per node, 4 `vmrs` (the clamp of the two inlined
+  `sin_quarter`s, reached only when a rotation's bits changed), no `__aeabi_*`/`memcpy`/`memset`; `world_now` 486, one
+  call (`tree_of`); keep-world attach: `check` 130 + `relative` 38 (2 `vdiv`, plus 1 in its `to_local`) + links;
+  `reparent_transform` 260 (the keep-local composition with its sine); `tree_spawn` 1062 (2 `memset`s left: the
+  handle and reservation arrays' default initialisation), `world_reserve_many` 294, `node_removed` 72; `World::spawn`
+  109, `world_add` 143, spec 021's spawn body (`prefab_spawn_one`) 491 byte-identical, `examples/entities` `bench.o`
+  identical. **Decision (plan item 5)**: `sin_quarter`'s clamp stays a float compare — it runs only when a rotation
+  changed, and keeping it leaves spec 015's bits and disassembly untouched; it is risk 1(b) if `pass_turn` misses.
+  **Savings applied** (results unchanged, goldens hold): keep-world `attach` inverts the parent's map once (through
+  `relative`, which refuses without writing) instead of twice; `tree_spawn`'s post-order uses a stack (no cleared
+  array) and its creation list has no default initializers; the bench keeps its root handles in a member.
+
+| AC-7 workload | Estimate from the counts (per item, then × 256 or × 64; upper × 1.3) | Target | Expected |
+|---------------|-----------------------------------------------------------------------|--------|----------|
+| pass_turn | per hierarchy ≈ 375 instructions (root rule + sine, a turned child + sine, two translations) ≈ 560 cycles + 4 records × 2.5 prefetched lines ≈ 400 | < 1.5 ms | 0.9–1.2 ms, PASS |
+| pass_move | ≈ 285 instructions, no sine ≈ 430 + 400 cycles | < 1.0 ms | 0.8–1.05 ms, **at risk** |
+| world_now | 4 dependent misses ≈ 440 cycles + ≈ 385 instructions | < 1.5 ms | 1.0–1.3 ms, tight |
+| spawn | tree ≈ 1400 instructions + 4 cascaded destroys ≈ 1780, × 2.23 cycles; hand ≈ 5400 | < 2.2 ms, ≤ 1.3× | 1.7–2.2 ms, ratio 0.6–1.3: **at risk** (the PC's ratio is 1.28) |
+| reparent | keep-world ≈ 330 instructions + 3 `vdiv`; keep-local ≈ 430 with a sine | < 1.0 ms | 1.0–1.4 ms, **likely missed** |
+
+  If reparent or pass_move miss on the console, T10.3 applies risk 1's list (the reparent first: the subtree walk
+  skipped for leaves, one reciprocal for the three divisions, the walk fix-up loops skipped when no walk is active).

@@ -32,6 +32,7 @@
 - [events — publish and subscribe](API-Events)
 - [fs — files and saves](API-Fs)
 - [gfx — screens, colors, 2D drawing, cameras](API-Gfx)
+- [hierarchy — parents, children and world transforms](API-Hierarchy)
 - [input — buttons, sticks, touch](API-Input)
 - [log — logging](API-Log)
 - [math — 2D value types](API-Math)
@@ -47,6 +48,7 @@
 - [texture — images on the GPU](API-Texture)
 - [tilemap — maps of tiles, objects and properties](API-Tilemap)
 - [time — clock, frame delta, fixed timestep](API-Time)
+- [transform — 2D transforms as deterministic values](API-Transform)
 - [tween — easings, tweens, sequences and timers](API-Tween)
 
 **Architecture**
@@ -160,5 +162,9 @@
 - [Plan 025: Pathfinding on grids](Spec-025-Grid-Pathfinding-Plan)
 - [Spec 025: Pathfinding on grids](Spec-025-Grid-Pathfinding)
 - [Tasks 025: Pathfinding on grids](Spec-025-Grid-Pathfinding-Tasks)
+- [Plan 026: 3D foundation](Spec-026-3d-Foundation-Plan)
 - [Spec 026: 3D foundation](Spec-026-3d-Foundation)
+- [Tasks 026: 3D foundation](Spec-026-3d-Foundation-Tasks)
+- [Plan 027: Save data with versions](Spec-027-Save-Versions-Plan)
 - [Spec 027: Save data with versions](Spec-027-Save-Versions)
+- [Tasks 027: Save data with versions](Spec-027-Save-Versions-Tasks)

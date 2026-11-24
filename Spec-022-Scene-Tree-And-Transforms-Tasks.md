@@ -157,7 +157,7 @@ replay ctest with the lines of the moment (spec 021's until T6.3, the new ones a
 
 ## Stage 5: prefabs with children, the golden script
 
-- [ ] **T5.1** Registration: `PrefabChild`, `nnh::child()`, `detail::kPrefabTreeOps` (`prefab_tree.cpp`, `node_kind`),
+- [x] **T5.1** Registration: `PrefabChild`, `nnh::child()`, `detail::kPrefabTreeOps` (`prefab_tree.cpp`, `node_kind`),
   `PrefabOptions::children`, `PrefabLibraryDesc::max_children`, the record's `child_count`, the child array and tree facts
   (only when `max_children > 0`), inherited children in variants, every check (a child of another library, a
   `PrefabChild` not from `child()`, no node kind, 9 entries, 33 entities, 129 components, height 16, the capacity), the
@@ -165,48 +165,48 @@ replay ctest with the lines of the moment (spec 021's until T6.3, the new ones a
   refusal; spec 021's layout tests unchanged with `max_children = 0`). Files: `prefabs.hpp`, `detail/prefab_values.hpp`,
   `src/prefabs/prefab_internal.hpp`, `library_layout.*`, `library_add.cpp`, `prefab_flatten.cpp`, `prefab_tree_plan.cpp`,
   `library_queries.cpp`. Covers FR-16.
-- [ ] **T5.2** Tree spawn: the dispatch in `prefab_spawn`, the creation list, kinds, `world_reserve_many`, copies,
+- [x] **T5.2** Tree spawn: the dispatch in `prefab_spawn`, the creation list, kinds, `world_reserve_many`, copies,
   placement, the root's world after placement, children linked keep-local with their entry locals, post-order hooks
   (each chain base first), the root's handle. Test: `tests/prefabs/test_tree_spawn.cpp` (twin worlds: prefab trees vs
   the plan's hand-written equivalent — handles, slots, bytes, tags, links, world bits; hooks find children ready; a hook
   destroying its own entity or spawning under itself). Files: `src/prefabs/prefab_spawn.cpp`, `prefab_tree.cpp`.
   Covers FR-17.
-- [ ] **T5.3** All or nothing and `spawn_under`: full world, each kind full (root's, a child's, an override-only kind),
+- [x] **T5.3** All or nothing and `spawn_under`: full world, each kind full (root's, a child's, an override-only kind),
   too deep under a parent — nothing created, misses in the library and the world, `WhenFull::Assert` vs `Miss`; inside
   `clear()` null, nothing counted; under a parent: position local, depth, attach keep-local. Test:
   `tests/prefabs/test_tree_all_or_nothing.cpp`, `tests/prefabs/test_spawn_under.cpp`. Covers FR-17, FR-18.
-- [ ] **T5.4** Map objects with children: `make_fixtures.py` writes `tests/data/maps/good_prefab_trees.tmj` (objects of
+- [x] **T5.4** Map objects with children: `make_fixtures.py` writes `tests/data/maps/good_prefab_trees.tmj` (objects of
   types `ship` and `crate`, one `prefab` = `ship_shielded`); converted for `nnh_tests`; ctest
   `map_convert_accepts_good_prefab_trees`. Test: `tests/prefabs/test_map_trees.cpp` (whole hierarchies in map order, the
   root placed by the object, every `SpawnInfo` carrying the root's object, the summary). Covers FR-18.
-- [ ] **T5.5** Self-check (AC-2): `examples/hierarchy/check_kinds.hpp`, `self_check_defs.cpp` (the hand table written
+- [x] **T5.5** Self-check (AC-2): `examples/hierarchy/check_kinds.hpp`, `self_check_defs.cpp` (the hand table written
   independently), `self_check_sides.{hpp,cpp}` (`Side<true>` through the library, `Side<false>` by hand, the same hook
   code), `self_check.{hpp,cpp}` (plan's 12 prefabs, kinds A–D, two worlds of 1024 × 4 tags, 50 000 operations, a pass
   every 64 with `world_now` = stored on every node, per-step handle comparison, full-state hashes every 1000 and after
   clears, checkpoints every 10 000); goldens from pc-debug in `kHierarchyCheckGolden`, equal in pc-release. Test:
   `tests/hierarchy_example/test_self_check.cpp`; a one-value mistake in the hand table fails. Files: those,
   `tests/CMakeLists.txt`. Covers AC-2, FR-17, FR-19.
-- [ ] **T5.6** [P] Fuzz: `tests/fuzz/fuzz_hierarchy_ops.cpp` (every 4 bytes one self-check operation, both sides
+- [x] **T5.6** [P] Fuzz: `tests/fuzz/fuzz_hierarchy_ops.cpp` (every 4 bytes one self-check operation, both sides
   compared), `tests/fuzz/fuzz_transform.cpp` (random float bits into every transform function: no UB, `sin_cos` finite,
   `inverse` refusals by exponent); mini-fuzz in `nnh_tests`, libFuzzer with `NNH_BUILD_FUZZERS`. Covers X, FR-23.
-- [ ] **T5.7** Stage end: the stage-end guards (`7BB7901E` with the dispatch in); `compare.sh`; `linkcheck.sh`: only
+- [x] **T5.7** Stage end: the stage-end guards (`7BB7901E` with the dispatch in); `compare.sh`; `linkcheck.sh`: only
   `prefab_tree.o` refers to hierarchy symbols among prefab objects, and only `nnh::child()`'s `kPrefabTreeOps` refers to
   `prefab_tree.o`. Files: plan.md ("Stage 5 results": goldens and checkpoints, the script's reach). Covers FR-24, AC-8.
 
 ## Stage 6: the platformer adopts barrels (replay lines regenerated)
 
-- [ ] **T6.1** Art and kinds: `art/make_turret.py` → `assets/art/turret.png` (original base and barrel); `level::Barrel`,
+- [x] **T6.1** Art and kinds: `art/make_turret.py` → `assets/art/turret.png` (original base and barrel); `level::Barrel`,
   `node_component(8)` registered after the existing kinds; the library's `barrel` prefab and the `turret` prefab's node,
   child entry and centring hook (`max_children` 1). Test: `tests/platformer/test_level_prefabs.cpp` (a turret from a
   map object has a barrel child at the box's centre; its Body equals the old one's bytes). Files:
   `examples/platformer/level_world.*`, `level_prefabs.*`, `art/*`, `CMakeLists.txt`. Covers AC-4.
-- [ ] **T6.2** Aim and fire: `TurretBook` with a `Hierarchy`; the barrel turns to one of the 8 angles of `aim(d)` while
+- [x] **T6.2** Aim and fire: `TurretBook` with a `Hierarchy`; the barrel turns to one of the 8 angles of `aim(d)` while
   the turret sees the player; shots from `transform_point(world_now(barrel).map, kMuzzle)`; `state()` hashes each barrel's
   stored world origin and rotation; `LevelPlay` calls `propagate()` after the turrets and before the camera; turrets
   and barrels drawn with `gfx::draw(kTop, tex, world, options)`. Test: `tests/platformer/test_barrels.cpp` (8 directions
   → 8 angles; the muzzle point for each, exact on the axes; a shot starts there), `test_turrets.cpp` (expected starts
   updated: from the muzzle). Files: `turrets.*`, `level_play.*`. Covers AC-4.
-- [ ] **T6.3** Regenerate the replay lines (plan "The platformer"): the ctest fails as expected; `PLATFORMER_DEMO=replay
+- [x] **T6.3** Regenerate the replay lines (plan "The platformer"): the ctest fails as expected; `PLATFORMER_DEMO=replay
   NNH_EXIT_AFTER_FRAMES=920 build/pc-debug/examples/platformer/platformer.exe` → copy the 15 `replay: … sum` lines into
   `examples/platformer/tests/level.nnhs` (the last up to its colon); pc-release prints the same lines; the header
   comment says why (spec 022 T6.3); the x, y and coins columns unchanged — else stop and explain in plan.md; ctest
@@ -214,39 +214,39 @@ replay ctest with the lines of the moment (spec 021's until T6.3, the new ones a
   examples/platformer/tests/level.nnhs` → PASS; new references for level 1 at 90 and the replay at 64 and 312 (barrels
   visible: read back), the bench screenshot identical. One commit with the barrels. Files: `tests/level.nnhs`, plan.md
   ("Stage 6 results": old and new last lines). Covers AC-4.
-- [ ] **T6.4** Stage end: the stage-end guards (new lines); `gate.nnhs --pc`, `zoom_gate.nnhs --pc` PASS. Covers AC-4, AC-8.
+- [x] **T6.4** Stage end: the stage-end guards (new lines); `gate.nnhs --pc`, `zoom_gate.nnhs --pc` PASS. Covers AC-4, AC-8.
 
 ## Stage 7: `examples/hierarchy` (PC)
 
-- [ ] **T7.1** Art and yard: `art/make_art.py` (original ship, gun, hand, walker, hat, cart, rider, squash block,
+- [x] **T7.1** Art and yard: `art/make_art.py` (original ship, gun, hand, walker, hat, cart, rider, squash block,
   crates, bullet, posts), `components.hpp`, `yard.{hpp,cpp}` (world bound to the showcase scene, library with
   `ship`/`walker`/`cart`/`squash`/`crate` trees in `yard_prefabs.cpp`, the hierarchy, the frame order), `ship`, `walker`
   (turning by `scale.x = −1`, the hat's bob tween by pointer), `cart` (the rider followed by a `CameraRig` on the top
   screen), `yard_draw` (every node through the gfx overload, centred pivots), `hud` (FR-22's stats). Test: PC
   screenshots `HIERARCHY_DEMO=showcase` (the yard; a mirrored walker) read back. Files: `examples/hierarchy/*`,
   `examples/CMakeLists.txt`. Covers AC-5, FR-4, FR-13, FR-15.
-- [ ] **T7.2** Picking and reparenting: bodies from bounds after the pass (`each<Node, Body>`), a touch on the bottom
+- [x] **T7.2** Picking and reparenting: bodies from bounds after the pass (`each<Node, Body>`), a touch on the bottom
   screen (zoom 0.5) picks through `collision::boxes_at` and logs `picked: …`; X attaches to the hand / drops (`attached:
   …`, `dropped: …` at the same position); B destroys the ship (`destroyed: ship + n children`); D-Pad up detaches its
   children (`detached: n children`); D-Pad down toggles the debug draw; X with nothing picked restarts (`yard: restarted
   nodes n`). Files: `picking.*`, `showcase_scene.*`, `main.cpp`, `demos.hpp`. Test: PC screenshots (carried crate, a
   cascade, the debug draw) read back; the lines in a `--pc` run. Covers AC-5, FR-10, FR-11, FR-14, FR-22.
-- [ ] **T7.3** Self-check scene: SELECT runs T5.5's script, 2000 operations per frame, logging `hierarchy: <n> sum
+- [x] **T7.3** Self-check scene: SELECT runs T5.5's script, 2000 operations per frame, logging `hierarchy: <n> sum
   <checksum>` and `hierarchy: PASS <checksum>` / `hierarchy: FAIL ...`; `HIERARCHY_DEMO=check` starts in it; ctest
   `hierarchy_self_check_pc`. Files: `self_check_scene.*`, `tests/CMakeLists.txt`. Covers AC-2, AC-6.
-- [ ] **T7.4** [P] Bench (AC-7): `bench.{hpp,cpp}` (the five workloads as plan.md: prefab-built 1024-node world for the
+- [x] **T7.4** [P] Bench (AC-7): `bench.{hpp,cpp}` (the five workloads as plan.md: prefab-built 1024-node world for the
   passes, a shuffled hand-built one for `world_now`, two 256-entity worlds for the spawn on alternate frames, the
   32-parent/64-item reparent set) and `bench_scene.{hpp,cpp}` (300 frames each, profile scopes around the measured call
   only, one line per workload, the spawn line's hand time and ratio, the verdict; Debug: `not judged (Debug)`); Y runs
   it, `HIERARCHY_DEMO=bench` starts in it. Test: a pc-dev run logs every line and PASS. Covers AC-7.
-- [ ] **T7.5** The script `examples/hierarchy/tests/check.nnhs`: SELECT → every checkpoint and the PASS line; the
+- [x] **T7.5** The script `examples/hierarchy/tests/check.nnhs`: SELECT → every checkpoint and the PASS line; the
   restart line; fixed touches and buttons with their expected `picked:`/`attached:`/`dropped:`/`detached:`/`destroyed:`
   lines (a `wait 3` after every `expect` an input follows); screenshots (showcase, mirrored walker, carried crate,
   cascade, debug draw); Y → the bench lines and `hierarchy bench: PASS`; `fail-on "hierarchy: FAIL"`, `fail-on
   "hierarchy bench: FAIL"`, `fail-on "] E "`; ctest `hierarchy_check_script_pc` (`RESOURCE_LOCK nnh_remote_port`).
   Test: `nnh run hierarchy --pc --no-build --script examples/hierarchy/tests/check.nnhs` → PASS, twice. Covers AC-5,
   AC-6, AC-7.
-- [ ] **T7.6** ARM11 pre-check (before any console run): `arm-none-eabi-objdump -drC` of the 3ds-dev objects of
+- [x] **T7.6** ARM11 pre-check (before any console run): `arm-none-eabi-objdump -drC` of the 3ds-dev objects of
   `examples/hierarchy/bench.o`, `src/hierarchy/*`, `src/transform/*`, `src/core/det_sine.o`, `src/prefabs/prefab_tree.o`,
   `prefab_spawn.o`, `src/entities/world_reserve_many.o`, `world_spawn.o`, `world_components.o`; per AC-7 hot path record
   instructions, calls, stack reloads, `pld`, `vmrs`, `vdiv`, `__aeabi_*`, `memcpy`/`memset`, shift-add chains, and compare
