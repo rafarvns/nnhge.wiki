@@ -176,3 +176,4 @@
 - [Plan 027: Save data with versions](Spec-027-Save-Versions-Plan)
 - [Spec 027: Save data with versions](Spec-027-Save-Versions)
 - [Tasks 027: Save data with versions](Spec-027-Save-Versions-Tasks)
+- [Spec 028: UI widgets](Spec-028-Ui-Widgets)
