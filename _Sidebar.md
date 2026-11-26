@@ -181,3 +181,4 @@
 - [Plan 028: UI widgets](Spec-028-Ui-Widgets-Plan)
 - [Spec 028: UI widgets](Spec-028-Ui-Widgets)
 - [Tasks 028: UI widgets](Spec-028-Ui-Widgets-Tasks)
+- [Spec 029: Game fonts and localization](Spec-029-Game-Fonts-And-Localization)
