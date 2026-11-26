@@ -186,5 +186,17 @@ On PC the 3D pass needs no GPU device (decision D41, amending D20): headless run
 - Text, game and debug alike, is engine sprites of the built-in font ([text.md](API-Text)); a
   platform has no text functions, only `texture_create_rgba` and `draw_2d` (and `draw_tiles` for tilemaps).
 
+## Game fonts (D49)
+
+> Status: design (spec 029, [plan](Spec-029-Game-Fonts-And-Localization-Plan)), for the maintainer's review.
+
+Game fonts stay engine sprites: `draw_text` with a `FontRef` records one sprite command per visible glyph of the
+font's pages, exactly like the built-in font (layers, cameras, zoom, `max_draws`). Glyph bitmaps are baked by the build
+(`nnh-assetc font`), so the console never rasterises. Mono pages are **coverage in 16 levels** created through one new
+contract function, `texture_create_alpha`: the platform stores white texels of that alpha (3DS `GPU_LA4`, 1 byte per
+pixel; PC RGBA8 accounted as 1 byte) and `draw_2d` tints them with its unchanged multiply path, so no platform gains a
+text function and the built-in font's path is untouched. Colour pages use `texture_create_rgba`. Pages count against
+`AppConfig::gfx.max_textures` and are accounted under the `font` tag.
+
 See also: [decisions D5, D19, D20](Architecture-Decisions), [platforms.md](Architecture-Platforms),
 [devkitpro-3ds.md](Tech-Devkitpro-3ds), [sdl3.md](Tech-Sdl3).
