@@ -191,4 +191,6 @@
 - [Plan 030: Live values](Spec-030-Live-Values-Plan)
 - [Spec 030: Live values](Spec-030-Live-Values)
 - [Tasks 030: Live values](Spec-030-Live-Values-Tasks)
+- [Plan 031: Hot reload of assets](Spec-031-Hot-Reload-Assets-Plan)
 - [Spec 031: Hot reload of assets](Spec-031-Hot-Reload-Assets)
+- [Tasks 031: Hot reload of assets](Spec-031-Hot-Reload-Assets-Tasks)
