@@ -16,6 +16,7 @@
 - [The `nnh` tool](Guide-Nnh-Tool)
 - [Distributing your game](Guide-Packaging)
 - [Testing on the console](Guide-Testing-On-The-Console)
+- [Tuning your game](Guide-Tuning-Your-Game)
 
 **API reference**
 
@@ -39,6 +40,7 @@
 - [gfx3d — 3D drawing on the top screen](API-Gfx3d)
 - [hierarchy — parents, children and world transforms](API-Hierarchy)
 - [input — buttons, sticks, touch](API-Input)
+- [Live values (`<nnh/live.hpp>`)](API-Live)
 - [localization — text in the game's languages](API-Localization)
 - [log — logging](API-Log)
 - [math — 2D value types](API-Math)
