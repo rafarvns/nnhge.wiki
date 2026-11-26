@@ -9,6 +9,7 @@
 - [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Getting started](Guide-Getting-Started)
 - [Levels in Tiled](Guide-Levels)
+- [Menus with UI widgets](Guide-Menus)
 - [Exporting 3D models](Guide-Models)
 - [NNH Link: build and run from the console](Guide-Nnh-Link)
 - [The `nnh` tool](Guide-Nnh-Tool)
@@ -58,6 +59,7 @@
 - [transform — 2D transforms as deterministic values](API-Transform)
 - [transition — scene transitions: fades, wipes, splits, blinds, irises, loading](API-Transition)
 - [tween — easings, tweens, sequences and timers](API-Tween)
+- [UI widgets](API-Ui)
 
 **Architecture**
 

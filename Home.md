@@ -49,7 +49,7 @@ See [docs/guides/getting-started.md](Guide-Getting-Started).
 - Guides: [getting started](Guide-Getting-Started), [the nnh tool](Guide-Nnh-Tool),
   [testing on the console](Guide-Testing-On-The-Console), [debugging on the 3DS](Guide-Debugging-On-3ds),
   [NNH Link](Guide-Nnh-Link), [distributing your game](Guide-Packaging),
-  [levels in Tiled](Guide-Levels)
+  [levels in Tiled](Guide-Levels), [menus with UI widgets](Guide-Menus)
 - API reference: [docs/api/](https://github.com/rafarvns/nnhge/tree/main/docs/api)
 - Architecture (event bus + scenes, patterns, structure, decisions): [docs/architecture/](https://github.com/rafarvns/nnhge/tree/main/docs/architecture)
 - How we work (Spec-Driven Development, TDD, SOLID, constitution): [docs/process/](https://github.com/rafarvns/nnhge/tree/main/docs/process)
