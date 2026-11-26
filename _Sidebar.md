@@ -9,6 +9,7 @@
 - [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Getting started](Guide-Getting-Started)
 - [Levels in Tiled](Guide-Levels)
+- [Localizing a game](Guide-Localizing-A-Game)
 - [Menus with UI widgets](Guide-Menus)
 - [Exporting 3D models](Guide-Models)
 - [NNH Link: build and run from the console](Guide-Nnh-Link)
@@ -32,11 +33,13 @@
 - [debug — debug text](API-Debug)
 - [entities — worlds of entities, components and tags](API-Entities)
 - [events — publish and subscribe](API-Events)
+- [fonts — game fonts](API-Fonts)
 - [fs — files and saves](API-Fs)
 - [gfx — screens, colors, 2D drawing, cameras](API-Gfx)
 - [gfx3d — 3D drawing on the top screen](API-Gfx3d)
 - [hierarchy — parents, children and world transforms](API-Hierarchy)
 - [input — buttons, sticks, touch](API-Input)
+- [localization — text in the game's languages](API-Localization)
 - [log — logging](API-Log)
 - [math — 2D value types](API-Math)
 - [math3d — 3D math as deterministic values](API-Math3d)
@@ -93,6 +96,7 @@
 - [C++ in NNHGE](Tech-Cpp)
 - [devkitPro and the Nintendo 3DS](Tech-Devkitpro-3ds)
 - [SDL3 (PC simulator backend)](Tech-Sdl3)
+- [Third-party code](Tech-Third-Party)
 
 **Specs**
 
@@ -184,3 +188,6 @@
 - [Plan 029: Game fonts and localization](Spec-029-Game-Fonts-And-Localization-Plan)
 - [Spec 029: Game fonts and localization](Spec-029-Game-Fonts-And-Localization)
 - [Tasks 029: Game fonts and localization](Spec-029-Game-Fonts-And-Localization-Tasks)
+- [Plan 030: Live values](Spec-030-Live-Values-Plan)
+- [Spec 030: Live values](Spec-030-Live-Values)
+- [Tasks 030: Live values](Spec-030-Live-Values-Tasks)
