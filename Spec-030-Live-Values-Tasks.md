@@ -3,7 +3,7 @@
 
 # Tasks 030: Live values
 
-Status: implemented 2026-11-26; Linux checks passed; console correctness passed, console run 2 (bench budgets) pending; approved 2026-11-26 (with plan.md)
+Status: implemented 2026-11-26; Linux checks and console runs passed, budgets set; approved 2026-11-26 (with plan.md)
 Spec: [spec.md](Spec-030-Live-Values) · Plan: [plan.md](Spec-030-Live-Values-Plan)
 
 Each task is one or a few TDD loops (test first, then code). `[P]` means the task can be done in parallel with the
@@ -147,7 +147,7 @@ the tree at T0.3).
   paused; plain loops wait; `frame_count()` and the frame clock stop; step N runs exactly N; quit while paused; the held
   start draws cleared screens and the message), `tests/app/test_frame_loop.cpp` unchanged cases pass in both flavours.
   Covers FR-16, FR-21.
-- [ ] **T3.7** Stage end: the stage-end guards (the first stage that edits Release-linked files: per-object diffs
+- [x] **T3.7** (the PC Pause/F10 yes/no passed 2026-11-26, after the held tile layers fix) Stage end: the stage-end guards (the first stage that edits Release-linked files: per-object diffs
   recorded); Debug/Development `hello` growth so far; the simulator's `Pause`/`F10` by hand on `examples/platformer`
   (pause, step, resume; audio holds) and a screenshot of a paused frame equal to the frame before it. Files: plan.md
   ("Stage 3 results"). Covers AC-6, FR-16.
@@ -289,7 +289,7 @@ the tree at T0.3).
 - [x] **T10.1** (on the PC) Builds and checks: `scripts/dkp.sh cmake --build --preset 3ds-release` and `scripts/dkp.sh
   cmake --build --preset 3ds-dev --target live_3dsx platformer_3dsx` without a warning; T7.7's table still true;
   3ds-release `hello.elf` byte-identical to T0.1's. Covers AC-6, II.
-- [ ] **T10.2** Old 3DS, nobody touching it after Y. Runs, each: Homebrew Launcher, press **Y**, then on the PC:
+- [x] **T10.2** (2026-11-26: every run passed; budgets from console run 2, plan.md) Old 3DS, nobody touching it after Y. Runs, each: Homebrew Launcher, press **Y**, then on the PC:
   1. `build/pc-debug/tools/nnh/nnh run live --script examples/live/tests/check.nnhs` → every value, `live: sum
      <kLiveScriptGolden>` equal to the PC's, the pause and 3-frame step, the dump file saved, the bench lines and the
      verdict (numbers recorded); screenshots compared with the `--pc` run's (the panel's pixels identical);
