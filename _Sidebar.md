@@ -197,6 +197,8 @@
 - [Plan 031: Hot reload of assets](Spec-031-Hot-Reload-Assets-Plan)
 - [Spec 031: Hot reload of assets](Spec-031-Hot-Reload-Assets)
 - [Tasks 031: Hot reload of assets](Spec-031-Hot-Reload-Assets-Tasks)
+- [Plan 032: Game projects outside the engine repository](Spec-032-Game-Projects-Plan)
 - [Spec 032: Game projects outside the engine repository](Spec-032-Game-Projects)
+- [Tasks 032: Game projects outside the engine repository](Spec-032-Game-Projects-Tasks)
 - [Spec 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor)
 - [Spec 034: Versions, API stability and releases](Spec-034-Versions-And-Releases)
