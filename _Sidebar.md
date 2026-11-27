@@ -8,6 +8,7 @@
 
 - [Debugging on the 3DS](Guide-Debugging-On-3ds)
 - [Editing assets while the game runs](Guide-Editing-Assets-Live)
+- [Game projects](Guide-Game-Projects)
 - [Getting started](Guide-Getting-Started)
 - [Levels in Tiled](Guide-Levels)
 - [Localizing a game](Guide-Localizing-A-Game)
