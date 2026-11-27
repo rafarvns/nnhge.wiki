@@ -201,5 +201,7 @@
 - [Plan 032: Game projects outside the engine repository](Spec-032-Game-Projects-Plan)
 - [Spec 032: Game projects outside the engine repository](Spec-032-Game-Projects)
 - [Tasks 032: Game projects outside the engine repository](Spec-032-Game-Projects-Tasks)
+- [Plan 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor-Plan)
 - [Spec 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor)
+- [Tasks 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor-Tasks)
 - [Spec 034: Versions, API stability and releases](Spec-034-Versions-And-Releases)
