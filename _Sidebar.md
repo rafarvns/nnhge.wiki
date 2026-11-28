@@ -205,4 +205,6 @@
 - [Plan 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor-Plan)
 - [Spec 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor)
 - [Tasks 033: `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs](Spec-033-Nnh-New-And-Doctor-Tasks)
+- [Plan 034: Versions, API stability and releases](Spec-034-Versions-And-Releases-Plan)
 - [Spec 034: Versions, API stability and releases](Spec-034-Versions-And-Releases)
+- [Tasks 034: Versions, API stability and releases](Spec-034-Versions-And-Releases-Tasks)
