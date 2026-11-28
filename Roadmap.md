@@ -413,7 +413,12 @@ spec; the order below is a proposal.
 - [x] `nnh new`, `nnh doctor`, `nnh --version` and the newcomer docs — [spec 033](Spec-033-Nnh-New-And-Doctor)
   (D56; guide [your first game](Guide-Your-First-Game)). Done 2026-11-27: review, Linux pass and console run (a
   generated `demo` outside the repository: smoke script PASS on the Old 3DS XL, its `.cia` from the HOME Menu) passed.
-- [ ] Versions, API stability and releases — [spec 034](Spec-034-Versions-And-Releases)
+- [ ] Versions, API stability and releases — [spec 034](Spec-034-Versions-And-Releases) (D57). Part A,
+  the tooling, merged 2026-11-28 (review, Linux pass and console runs passed; rc.1 next): one version in
+  [`<nnh/version.hpp>`](API-Version), the [1.x promise](API-Stability) checked by `docs_tool.py check`,
+  `NNH_DEPRECATED`, the frozen check `tests/compat/v1/`, [CHANGELOG.md](Changelog), `scripts/release/` and the
+  manual `release.yml`, the checklist in [releasing.md](Process-Releasing). Part B: the workflow's dry run,
+  `v1.0.0-rc.1`, the newcomer test and the first game, then `v1.0.0`.
 
 ## After 1.0 (planned 2026-11-26)
 

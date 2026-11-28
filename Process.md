@@ -32,6 +32,7 @@ implementation only finds what the next round changes anyway.
 | [tdd.md](Process-Tdd) | Test-Driven Development: the loop, commands, fakes |
 | [solid.md](Process-Solid) | SOLID principles applied to this engine |
 | [documentation.md](Process-Documentation) | What to update when something changes; the generated GitHub wiki |
+| [releasing.md](Process-Releasing) | How a release is made: who may do what, the order, the checklist (spec 034) |
 
 ## Claude Code skills and agents
 

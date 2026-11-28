@@ -3,6 +3,9 @@
 
 # gfx3d — 3D drawing on the top screen
 
+> Experimental in 1.x: this API may change in a minor release; every change is listed in the [changelog](Changelog).
+> See [stability.md](API-Stability).
+
 Header: `<nnh/gfx3d.hpp>` · Spec: [026](Spec-026-3d-Foundation) ·
 Plan: [026](Spec-026-3d-Foundation-Plan) · Decisions: [D41, D43, D44](Architecture-Decisions) ·
 Meshes and materials: [mesh.md](API-Mesh) · Math: [math3d.md](API-Math3d) · Rendering: [rendering.md](Architecture-Rendering) ·

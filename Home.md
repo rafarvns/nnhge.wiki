@@ -111,6 +111,8 @@ same file builds for the PC and the 3DS.
   the same script in the simulator and on a real 3DS, with a pass/fail exit code
 - [NNH Link](Guide-Nnh-Link): a console app that asks your PC to build a game, then runs it
 - [Packaging](Guide-Packaging): `.3dsx` and `.cia` with your icon and banner
+- [Versions](API-Version) in C++ and CMake, a written [1.x promise](API-Stability) of what stays
+  stable, deprecation warnings before anything is removed, and a [changelog](Changelog)
 
 ## Built to be predictable
 

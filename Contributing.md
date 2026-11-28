@@ -16,6 +16,8 @@ Thanks for helping! The short version:
 6. Don't slow the build down: light public headers, no heavy dependencies ([budgets](Tech-Cmake#build-speed)).
 7. Format with `.clang-format`. Code and docs in English.
 8. Never submit Nintendo SDK code, leaked material or copyrighted assets.
+9. Add a line for game developers under "Unreleased" in [CHANGELOG.md](Changelog), and keep the
+   [1.x promise](API-Stability): nothing stable breaks within a major; deprecate first (`NNH_DEPRECATED`).
 
 Using Claude Code? The `nnh-*` skills and agents in `.claude/` walk you through each step
 ([mapping](Process#claude-code-skills-and-agents)).

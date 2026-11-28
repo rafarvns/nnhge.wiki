@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 - [Roadmap](Roadmap)
+- [Changelog](Changelog)
 - [Contributing](Contributing)
 - [References](References)
 
@@ -59,6 +60,7 @@
 - [saves — save data with versions](API-Saves)
 - [scene — scenes and the scene stack](API-Scene)
 - [PC simulator](API-Simulator)
+- [Stability: what 1.x promises](API-Stability)
 - [system — capabilities and system info](API-System)
 - [text — the built-in NNHGE font](API-Text)
 - [texture — images on the GPU](API-Texture)
@@ -68,6 +70,7 @@
 - [transition — scene transitions: fades, wipes, splits, blinds, irises, loading](API-Transition)
 - [tween — easings, tweens, sequences and timers](API-Tween)
 - [UI widgets](API-Ui)
+- [version — the engine's version](API-Version)
 
 **Architecture**
 
@@ -90,6 +93,7 @@
 - [Overview](Process)
 - [Constitution](Process-Constitution)
 - [Documentation](Process-Documentation)
+- [Releasing NNHGE](Process-Releasing)
 - [Spec-Driven Development (SDD)](Process-Sdd)
 - [SOLID in NNHGE](Process-Solid)
 - [Test-Driven Development (TDD)](Process-Tdd)
