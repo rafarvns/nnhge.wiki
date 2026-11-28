@@ -19,6 +19,7 @@
 - [Distributing your game](Guide-Packaging)
 - [Testing on the console](Guide-Testing-On-The-Console)
 - [Tuning your game](Guide-Tuning-Your-Game)
+- [Your first game](Guide-Your-First-Game)
 
 **API reference**
 
