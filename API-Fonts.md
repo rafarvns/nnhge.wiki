@@ -66,6 +66,7 @@ byte (LA4) on the 3DS; the Japanese body font of the example (1 358 glyphs at 13
 | `gfx::font_metrics(ref)` | `{size, line_height, ascent, descent, glyphs, pages, bytes, outline, colour}` |
 | `gfx::measure_text(utf8, options)` | the box `draw_text` fills with these options (font, wrap, line limit, ellipsis) |
 | `gfx::measure_chars(utf8, options, out, capacity)` | per code point: byte offset, pen x, line y, advance, line (each clamped to −32768..32767) — cursors, typewriters |
+| `gfx::measure_lines(utf8, options, out, capacity)` | spec 036: the line count and, per wrapped line, its first byte, drawn bytes, first character and character count ([text.md](API-Text#drawing-part-of-a-text)) |
 | `font::debug_draw_pages(screen, ref, at, page = -1)` | Debug/Development: the pages side by side, scaled down to fit the screen, with page outlines and glyph rectangles |
 
 `TextOptions` fields for fonts (all default to the built-in behaviour):
@@ -76,6 +77,7 @@ byte (LA4) on the 3DS; the Japanese body font of the example (1 358 glyphs at 13
 | `wrap_width` | > 0: lines break at this width in pixels (× scale): spaces and breaking punctuation, between CJK characters (no line starts with `、。」` or ends with `「`, moving back at most two characters), long words split |
 | `max_lines` | > 0: at most this many lines; the last ends with `…` (or `...` when the font lacks it) |
 | `outline_color` | alpha > 0: the font's baked outline drawn under each glyph (a font without outlines ignores it, said once) |
+| `first_line`, `line_count`, `max_chars` | spec 036: a window of the wrapped lines and the first characters only, laid out as the whole text, with every font ([text.md](API-Text#drawing-part-of-a-text)) |
 
 Kerning applies between two characters of the same font. A character no font of the face has draws the font's
 replacement glyph (U+FFFD or `?`), else a hollow box of the font's size; Debug/Development logs it once per font
@@ -97,6 +99,9 @@ its CPU part 1.87 µs), and a 400-character paragraph measures in 0.71 ms (Latin
 bench budgets: glyph ratio ≤ 1.25, measuring < 0.9 ms (Latin) and < 0.92 ms (Japanese), 400 glyphs + 300 sprites with
 no missed frame.
 
+
+A label in a game font that stays on screen costs one quad per line from a [text cache](API-Text-Cache) instead of
+one per glyph (spec 039); its pages are coverage like a font's (one byte a texel on the console).
 ## Misuse
 
 A destroyed font drawn or measured asserts in Debug/Development and draws with the built-in font in Release; a scale

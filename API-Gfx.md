@@ -127,7 +127,8 @@ A zoom outside 0.5–4 asserts in Debug/Development; Release clamps it (NaN → 
 `gfx::measure_text(text, scale)` draw and measure UTF-8 text with the built-in NNHGE font, identical on
 every system: see [text.md](API-Text). `TextOptions` also takes a game font (`font`, [fonts.md](API-Fonts)), a wrap width
 and a line limit (`wrap_width`, `max_lines`) and an outline colour (`outline_color`); `gfx::measure_text(text, options)`,
-`gfx::measure_chars` and `gfx::font_metrics` measure with them (spec 029).
+`gfx::measure_chars` and `gfx::font_metrics` measure with them (spec 029). Text that stays on screen can be drawn as
+one quad per line from a [text cache](API-Text-Cache) (spec 039).
 
 ## Capacities
 
@@ -187,4 +188,6 @@ subtracts the given rotation). For nodes and pivots see [hierarchy.md](API-Hiera
 ## 3D on the top screen
 
 Meshes drawn between the 2D layers (the world layer, default 8: 2D below it is under the 3D world):
-[gfx3d.md](API-Gfx3d), meshes and materials in [mesh.md](API-Mesh) (spec 026).
+[gfx3d.md](API-Gfx3d), meshes and materials in [mesh.md](API-Mesh) (spec 026). In stereo frames a top-screen layer, or
+the draws of a scope, can stand in front of or behind the screen: [stereo.md](API-Stereo) (spec 041, experimental; this
+header does not change).

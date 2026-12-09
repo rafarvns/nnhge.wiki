@@ -71,11 +71,15 @@ land on the same pixel in both eyes, nearer ones in front of the screen, farther
 | `enabled` | true | false: this camera always draws one picture |
 | `strength` | 0 | eye separation at slider 1, world units; 0 = `focal_distance / 20` (≥ 0) |
 | `focal_distance` | 5 | distance ahead that appears at screen depth (> 0) |
+| `max_pop_out` | 0 | spec 041: nothing stands further in front of the screen, pixels at the current slider; 0 = no limit ([Comfort](#comfort)) |
+| `max_behind` | 0 | spec 041: infinity at most this far behind the screen (caps the separation); 0 = no limit |
+| `comfort_fade` | 2 | spec 041: 3D fades out over this many pixels of parallax before `max_pop_out` (≥ 0) |
 
 - **One picture** when the slider is at 0, on a 2DS, for orthographic cameras (no 3D depth for them), with
   `stereo.enabled = false`, and in frames without 3D draws: nothing extra is spent.
-- **2D in stereo** (FR-15): the 2D layers below and above the world and the debug pass are drawn identically in both
-  eyes, at screen depth. Tile and particle budgets are spent once per frame, not per eye.
+- **2D in stereo** (FR-15): the 2D layers below and above the world and the debug pass are drawn in both eyes, at
+  screen depth unless a layer or a draw is given a depth ([2D at a depth](#2d-at-a-depth)). Tile and particle budgets
+  are spent once per frame, not per eye.
 - **Culling** keeps a draw when either eye sees it; blended draws are sorted once by the centre camera, so both eyes
   draw them in the same order. `stats().eyes` is 2 and `triangles[0]`/`[1]` count each eye.
 - `to_screen(screen, point)` answers for the centre camera (the HUD sits at screen depth); `to_screen(camera, point,
@@ -85,13 +89,89 @@ land on the same pixel in both eyes, nearer ones in front of the screen, farther
   previous camera.
 - **Comfort**: the defaults (focal 5, strength focal / 20) were judged comfortable on an Old 3DS XL at slider ½ and 1,
   with a modest depth at slider 1; a game that wants more depth raises `stereo.strength`. Keep what the player looks
-  at near the focal distance.
+  at near the focal distance, and see [Comfort](#comfort) for the limits the engine can keep.
 - **Cost**: the 3DS draws the top screen's 2D and 3D twice (the per-draw GPU and submission cost doubles; recording and
   culling are done once): on an Old 3DS XL 256 small draws take 51 ms a frame in stereo against 28 ms in mono, while
   6 000 triangles still run at 60 Hz.
 - **The simulator**: F6/F7 move its slider, F8 shows the left eye, the right eye or a red/cyan anaglyph
   ([simulator.md](API-Simulator#the-3d-slider-and-the-eyes)); `nnh run --script` sets the slider with `slider V`
-  ([testing-on-the-console.md](Guide-Testing-On-The-Console)).
+  ([testing-on-the-console.md](Guide-Testing-On-The-Console)); `screenshot NAME anaglyph` saves both eyes, a
+  red/cyan anaglyph and a side-by-side pair, and `nnh run --pc --eye left|right|anaglyph` picks what the window shows
+  ([nnh-tool.md](Guide-Nnh-Tool)).
+
+### The numbers of stereo
+
+Spec 041 (experimental). For a perspective camera on the 400 × 240 top screen, at slider `s`:
+
+- `K = 120 / tan(fov_y / 2)` — pixels per world unit at view depth 1 (207.8 for 60°);
+- the separation `e = s × strength` (world units), capped by `max_behind` (below);
+- the **parallax** of view depth `d`: `p(d) = K × e × (1 / focal_distance − 1 / d)` pixels — 0 on the focal plane,
+  positive behind the screen, `K e / focal` at infinity (10.39 px with the defaults at slider 1), and without bound in
+  front (−34 px one unit from the camera with the defaults).
+
+| Function | Gives |
+|----------|-------|
+| `view_depth(camera, point)` | a world point's depth along the view axis (`to_screen(camera, point).depth`) |
+| `parallax(camera, depth, slider)` | the separation of that depth in pixels; exactly the per-eye `to_screen` difference of a point on the view axis; 0 in a one-picture frame |
+| `depth_at_parallax(camera, pixels, slider, depth)` | the inverse; false (depth untouched) when no depth has it: at or past infinity's parallax, one picture, orthographic |
+| `pixels_per_unit(camera, depth)` | `K / depth` (orthographic: `240 / ortho_height`) |
+| `visible_size(camera, depth)` | the width and height in world units the screen shows at that depth |
+| `set_stereo_intent(camera, screen_depth, max_infinity)` | `focal_distance = screen_depth` and the strength that puts infinity `max_infinity` px behind at slider 1 |
+| `comfort_depth(camera, slider)` | where `max_pop_out` acts (below); 0 when it acts nowhere |
+
+All of them are pure and need no `init()`: a game's host tests can use them, and they give the same bits on the PC and
+the 3DS (they include the camera's limits). `depth_at_parallax` round-trips `parallax` within 1e-4 of the depth up to
+40 units (far depths amplify the pixel's rounding by d² / (K e): compare those in pixels).
+
+### 2D at a depth
+
+A top-screen 2D layer, or the draws of a scope, can stand in front of or behind the screen:
+[stereo.md](API-Stereo) (`<nnh/stereo.hpp>`, pixels at slider 1). The depth form is here:
+`set_layer_depth(Screen::Top, layer, depth)` puts layer 0..15 at the parallax of view depth `depth` with the top
+camera, worked out each frame (0 = screen depth again; replaces a `stereo::set_layer_parallax` of the layer). Both forms
+act in frames that draw two pictures and are clamped to the comfort limits.
+
+### Comfort
+
+Spec 041 (experimental; D67). The comfort limits are in pixels of separation **at the current slider** (what the
+player feels), so one number holds at every slider position. Both are 0 (off) by default: stereo then draws exactly as
+before.
+
+- **`max_pop_out`** — nothing stands further in front of the screen. In a stereo frame the engine computes the
+  **comfort depth** `d_L`, the view depth whose parallax is `−max_pop_out` (`comfort_depth()`). Each eye's projection
+  uses `d_L` as its near plane, so nothing nearer is drawn; before it, every world and overlay draw (billboards
+  included) gets [the near fade](#fades) moved out: alpha 0 at `d_L`, 1 where the parallax is `comfort_fade` pixels
+  milder (at the focal plane when `comfort_fade ≥ max_pop_out`). A draw's own `near_fade` is kept when it ends farther.
+  A draw the comfort fade can bite is drawn blended that frame (spec 040's rule); one it can't is untouched. Background
+  draws are not faded (they sit at infinity). The separation never changes for this limit. When `d_L` is not beyond the
+  camera's near plane the limit can't be reached and does nothing.
+- **`max_behind`** — the frame's separation is capped so that infinity's parallax is at most `max_behind` pixels. It
+  depends only on the slider and the camera, never on what is drawn; at high slider values the whole picture's depth
+  is scaled down.
+- **2D** at a depth is clamped to `[−max_pop_out, max_behind]` each frame.
+- At slider 0 (one picture) the limits do nothing: the mono picture is the picture without them.
+- A large triangle that crosses the fade can't reach alpha 0 inside it (the fade is per vertex): the cut at `d_L` still
+  keeps the limit, with a hard edge there. Subdivide near geometry for a soft one.
+- The near plane moving out never loses depth precision; a background mesh scaled into the frustum stays far beyond
+  `d_L`.
+- Negative or non-finite limits make `set_camera` assert and keep the previous camera.
+
+**The readout** (Debug and Development; Release keeps the calls and reads zeros). `stereo_readout()` returns last
+frame's `StereoReadout`: whether it drew two pictures (`stereo`), the most negative (`nearest`) and most positive
+(`farthest`) parallax of the visible 3D draws and which draws they were (`nearest_draw`, `farthest_draw`: the index
+in the frame's call order of draws and billboards). The estimate comes from each draw's bounding sphere: the nearest
+point of the sphere, no nearer than the cut (`max(near_plane, d_L)`), and its farthest point; background draws read
+infinity's parallax. It is conservative — a large mesh such as baked scenery reads too near; a game can look at
+`nearest_draw` and leave such draws out of its own checks. 2D at a depth is not counted (its numbers are the game's).
+
+`set_hud_zones(Screen::Top, zones, count, threshold)` declares up to 4 screen rectangles where the HUD sits; nothing is
+drawn or changed. The readout then also reports the most negative parallax of a draw in front of the screen whose
+sphere's screen rectangle (at its nearest depth, widened by half its parallax: what either eye sees; the whole screen
+when it reaches the cut) overlaps a zone
+(`under_zone`, `zone_nearest`, `zone_draw`) and counts the stereo frames since the call (`frames`) and those whose
+`zone_nearest` was below `−threshold` (`frames_over`). More than 4 zones assert (4 kept). The overlay's Stats page shows
+a line `stereo -9.8#3 +10.4#0 hud -1.5 7/100` (nearest#draw, farthest#draw, and with zones: under the HUD, frames over /
+frames).
 
 ## Lights
 
@@ -109,6 +189,97 @@ are dropped, counted and assert. Misuse — outside a frame, 3D off, the bottom 
 or destroyed mesh, a submesh out of range, a non-finite or non-affine matrix, an out-of-range material value — asserts
 in Debug/Development and records nothing (or clamps) in Release.
 
+## Presentation
+
+Spec 040 part A (experimental; [decision D64](Architecture-Decisions)): small options that make a 3D world look
+right. Each is off by default; with none used a frame records, orders and submits exactly as before. Demo:
+`examples/models` presentation page (UP in the showcase), guide [models](Guide-Models#presentation-patterns).
+Console checks pending (plan 040, stage 8); fog and saturation are part B.
+
+### Draw groups
+
+`DrawOptions3D::group`:
+
+- `World` (default): as above — opaque and cut-out parts in call order, then blended and additive back to front.
+- `Background`: drawn **first**, depth neither tested nor written. Its model is **relative to the camera's position**:
+  only the camera's rotation moves it on the screen. Core scales it uniformly about the eye so its bounding sphere fits
+  inside 0.9 × the far plane (the picture doesn't change), so a sky sphere of any radius is never cut by the far plane,
+  hides nothing, and sits at the parallax of infinity in stereo. Never culled; takes no fade (asserts). A sky is a
+  sphere or box seen from inside: give its material `cull_back = false`. Light it with ambient and directional lights
+  only, or leave it unlit (point lights and highlights use the world's view). To put a 2D label on a sky point, use
+  `to_screen(camera, camera.position + direction × far_plane)`.
+- `Overlay`: drawn **last**, in call order, depth neither tested nor written: no 3D draw hides it, the later of two
+  overlays is on top whichever is nearer. It keeps its world position, so its size, perspective and stereo parallax
+  are those of its depth. 2D layers above the world layer still cover it.
+
+### Additive blending
+
+`AlphaMode::Add` (in `<nnh/mesh.hpp>`): the surface colour × its alpha is **added** to what is behind, clamped. Drawn
+with the blended draws (back to front), depth tested, not written — glows over a bright planet brighten it. Any mesh,
+material override or billboard may use it.
+
+### Fades
+
+Per draw, in view depth (what `ScreenPoint::depth` reports):
+
+- `near_fade = d` (> 0): alpha 0 at the near plane rising to 1 at `near + d` — things that pass the camera fade
+  instead of being sliced.
+- `fade_start < fade_end`: alpha 1 at `fade_start` falling to 0 at `fade_end` — the far end of streaks or rain.
+
+The factor is computed per **vertex** and interpolated (the 3DS's vertex shader and the simulator do the same), so a
+large mesh crossing a fade needs vertices about the fade's length apart (`make_plane` subdivisions). A draw whose
+bounding sphere can reach a fade's range this frame is drawn **blended** that frame (sorted back to front, no depth
+write), even with an opaque or cut-out material (a cut-out loses its alpha test while it fades: its soft-edged texels
+show semi-transparent); otherwise exactly as without the fade. A concave mesh drawn blended may show its own far side:
+prefer convex meshes near the camera. Invalid values (negative, not finite,
+`fade_end ≤ fade_start` when set, any fade on a background draw) assert and record nothing in Release.
+
+### Billboards
+
+```cpp
+nnh::gfx3d::reserve_billboards(256);            // load time: records + two vertex buffers (linear memory)
+...
+nnh::gfx3d::draw_billboard(Screen::Top, {.position = p, .size = {0.5f, 0.5f}, .texture = spark_id});
+nnh::gfx3d::draw_billboard(Screen::Top, {.position = target, .size = {16, 16}, .size_in_pixels = true,
+                                         .material = &reticle}, {.group = nnh::DrawGroup3D::Overlay});
+```
+
+A `Billboard` is a camera-facing quad at a world point: `size` in world units, or in screen pixels with
+`size_in_pixels` (the same size at any distance; its depth, and so its parallax and order, stay its position's),
+`texture` (then unlit, cut-out at 128, both faces) or `material` (copied; vertex colours on), a texture `region`,
+`tint`, `rotation` about the view axis and `pivot` (0..1 from the top-left). `Facing3D::Screen` is parallel to the
+picture; `Facing3D::Axis` turns only about `axis` (trees, flames, beams; an axis along the view falls back to Screen).
+In stereo both eyes use the centre camera's orientation: a billboard is flat at its position's depth.
+
+A billboard is a 3D draw like the others: culled by its sphere, placed in the group its material and `options.group`
+give (fades apply by its world depth), counted in `stats().draws` and against `AppConfig::gfx.max_draws_3d`, and past
+the reservation dropped and counted (`dropped_total`). **Consecutive billboards in the order with the same material,
+group and fade settings are one submission**: core writes their quads at the frame's end into one of two dynamic
+meshes (alternated by frame) and draws them as one index range (blended ones back to front within it). Different
+tints don't split a batch (the tint rides on the vertex colours); a mesh draw between them does; a background billboard
+(position relative to the camera) is always alone; a run ends where its billboards would spread over more than 256 ×
+its smallest quad (positions are quantised over a run's bounds: the step stays under 1/256 of a quad). A billboard's
+`region` should lie inside its texture (texture coordinates outside 0..1 are clamped, not repeated). Without `reserve_billboards()`, `draw_billboard` asserts.
+`reserve_billboards(0)` frees; a new reservation replaces the old one (not while billboards are recorded this frame);
+`Unsupported` with 3D off. Memory per reserved billboard: 104 B heap + 184 B linear (two buffers of 4 vertices of 20 B
+and 6 indices).
+
+For a game's own lit or shaped quad: `make_quad()` ([mesh.md](API-Mesh#making-meshes)) and
+`facing_rotation(camera, position, facing, axis)`, the rotation that turns it as `draw_billboard` would.
+
+### How the options combine
+
+| Option | World | Background | Overlay | Billboard (any group) |
+|--------|-------|------------|---------|-----------------------|
+| Culling | yes | never | yes | yes (its sphere) |
+| Near and distance fades | yes | asserts | yes | yes, by its world depth (also sized in pixels) |
+| Additive | with the blended draws | drawn first anyway, no depth | in call order | as its group |
+| Stereo | its depth's parallax | infinity's parallax | its depth's parallax | flat at its position's depth |
+
+`stats().submissions`: the platform draws of the frame's first picture — one per drawn submesh, one per billboard
+batch (16 billboards of one texture: 1; alternating two materials: 16). A mesh of four submeshes drawn once is 1 draw and
+4 submissions (spec 038 AC-6): each submesh costs the GPU what a draw costs. `stats().max_billboards`: the reservation.
+
 ## Materials and the shading formula
 
 Each pixel: `surface = texture × vertex colour × base colour`; unlit: `surface`; lit:
@@ -118,8 +289,8 @@ fragment lighting (lookup tables) and texture combiners; the simulator computes 
 
 ## Order, depth and transparency
 
-Opaque and cut-out parts are drawn first, in call order, with depth test and write. Then the draws with blended
-submeshes, **back to front** by the view depth of their bounding sphere's centre (ties in call order), depth tested
+Background draws come first and overlays last ([draw groups](#draw-groups)). Opaque and cut-out parts are drawn first, in call order, with depth test and write. Then the draws with blended
+or additive submeshes (and those that can fade this frame), **back to front** by the view depth of their bounding sphere's centre (ties in call order), depth tested
 but not written. Triangles inside one blended draw are not sorted. The depth is cleared each frame; 2D drawn before
 the world never hides it, 2D drawn after is never hidden by it.
 
@@ -148,7 +319,9 @@ pass ending on an opaque material is still blended.
 Everything a game reads (math, `to_screen`, `screen_ray`, culling, order, stats) gives the same values on PC and 3DS.
 Pixels are each backend's: the simulator's CPU rasteriser (D41) gives the same PNG bytes on every PC (golden hashes),
 the console's are close: probes at least 2 px from an edge within ±2 per channel (flat, nearest-textured), ±3
-(blended), ±10 (lit) — proposed values, confirmed by the first console run.
+(blended), ±10 (lit) — proposed values, confirmed by the first console run. Spec 040 (proposed, console pending):
+additive ±3, faded pixels ±6 (the PICA200's 24-bit vertex floats), the rest as above. `facing_rotation` and the
+billboards' placement are pure core math: the same bits everywhere (the presentation page's self-check `02D1A0A8`).
 
 ## Costs
 
@@ -166,3 +339,17 @@ dropped (the Old 3DS's CPU slows down beside it; D47). Budgets (measurement + �
 under 35.5 ms with the CPU's share under 14.8 ms; 512 recorded and culled draws under 8.8 ms of CPU. Draw fewer, larger meshes where you
 can; consecutive draws with the same mesh and material are the cheapest (the vertex buffer, texture and colour aren't
 sent again).
+
+These numbers predate spec 038's probe. Spec 038 part B re-measures every number of this section with its headroom probe
+on named bench cases (the empty frame's floor, a small draw, a submesh, consecutive draws, full screens of opaque and
+blended pixels, the second eye, text over 3D), CPU and GPU apart, each with its case and date, and replaces the 110 µs
+above or keeps it with the conditions that explain it (the first game measured about 60 µs for a small draw). Until then
+read them as their own conditions: separate meshes, mono.
+
+Spec 040 (presentation; **console measurements pending**, AC-10 — each number will be written here with its bench case
+of `examples/models/tests/presentation_bench.nnhs` and its date): `billboards 64 one texture` (target < 0.5 ms in
+stereo; the first game measured 16 separate small draws at 1.00 ms), `quads 64 separate` (the same as draws, for
+comparison), `additive full screen` (fill), `background sphere` against `sphere normal` (target: no dearer), `pages`
+(60 Hz). CPU per billboard: its corners computed twice (the run's bounds, then the vertices) and four 20-byte vertex
+writes; with no option used, one branch per record. Spec 040 adds seven instructions per vertex to the mesh shader
+(the fade, ×1 when off): spec 026's bench (`tests/bench.nnhs`) is run again on the console to confirm its budgets.

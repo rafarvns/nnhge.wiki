@@ -62,6 +62,7 @@ examples/<name>/                             one small program per feature (main
 docs/
   api/<module>.md                            reference for each public module
   architecture/  process/  tech/  guides/
+  plans/  reviews/                           dated studies and spec analyses for the maintainer (not in the wiki)
 specs/NNN-<slug>/                            spec.md, plan.md, tasks.md per feature
 link/                                        nnh_link (spec 011, D24): sockets, SHA-256/HMAC, messages, frames,
   include/nnh_link/  src/  tests/(fuzz/)     discovery, pairing, server/client sessions; built for PC and 3DS,
@@ -156,6 +157,22 @@ session's glue), one `<kind>_reload.cpp` per reloaded kind in its own module (`g
 platform; `tools/nnh/src/reload/` (the output mirror, the source watcher, the asset build, the batch encoder, the
 controller, the paths file, `asset_swap.*`: a script's swaps with their journal) and `tools/nnh/src/remote/script_reload.*`,
 `script_runner_reload.cpp`, `script_runner_swap.cpp`, `commands/run_reload.cpp`.
+
+The deterministic game-logic kit (spec 037, D58, D59): six header-only public headers (`random.hpp`, `checksum.hpp`,
+`smooth.hpp`, `step_clock.hpp`, `logic3d.hpp`, `floats.hpp`); `engine/core/src/logic/` (the blends that need other
+headers: `blend_values.cpp` for `Color` and `Transform2D`, `blend3d.cpp` for the 3D forms) and `engine/core/src/floats/`
+(`float_scope.cpp`: the public scope over the contract; `subnormal_watch.*`: the per-frame count, Debug/Development
+only); the contract `nnh/platform/float_env.hpp` with `float_env_<system>.cpp` per platform and the hosts' shared
+`engine/platforms/shared/float_env_host.*` (x86 `MXCSR`); tests in `tests/random/`, `checksum/`, `smooth/`,
+`step_clock/`, `logic3d/`, `floats/`, `compile/` (files that must or must not compile), `determinism_example/`, listed
+in `tests/determinism.cmake`; `tests/framework/float_mode.cpp` (the test run's float mode).
+
+3D motion and collision (spec 042, D72, D73): `curve.hpp` and `collision3d.hpp`; `engine/core/src/curve/` (the block
+layout `curve_block.hpp`, creation, the segment pyramid, locating a distance, the queries, the nearest point, the
+cursor) and `engine/core/src/collision3d/` (overlaps, rays, casts, sphere views); `src/tween/tween_quat.cpp` (the
+`Quat` tween's rules) and `src/data/schema_size.cpp` (the struct size limit); tests in `tests/curve/`,
+`tests/collision3d/`, `tests/tween/test_tween3d.cpp`, `tests/data_assets/test_data_vec3.cpp`, the fuzz target
+`tests/fuzz/fuzz_curve_ops.*`, listed in `tests/motion3d.cmake`; `tools/assetc/tests/test_data_vec3.cpp`.
 
 `nnh new`, `nnh doctor` and `nnh --version` (spec 033, D56): `tools/nnh/template/` (the game-project template as real
 files, embedded into `nnh` by `tools/nnh/embed_template.cmake` in the order of `NNH_TEMPLATE_FILES`, and compiled by the

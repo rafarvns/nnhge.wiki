@@ -424,7 +424,67 @@ spec; the order below is a proposal.
 
 1. **First release and a small sample game.** Cut a release right after 1.0, then build one simple, complete game with
    it from scratch (`nnh new`, the docs, the release download), as a test of the whole path a newcomer takes; what
-   it finds becomes fixes and docs.
+   it finds becomes fixes and docs. The first game built on a release candidate (a 3D rail shooter) was studied on
+   2026-12-07: [what it built that belongs in the engine](https://github.com/rafarvns/nnhge/blob/main/docs/plans/2026-12-07-game-gaps.md) maps its generic code and
+   its feedback log into eight proposed specs and a batch of fixes. The maintainer approved the eight on 2026-12-07
+   and delegated their order and open questions; they are built one at a time, each on the one before:
+   - [x] [037 Deterministic game-logic kit](Spec-037-Deterministic-Logic-Kit): implemented, **console
+     checks pending** (part A, 2026-12-07: D58, D59; six experimental headers, `examples/determinism`, the guide
+     [Determinism](Guide-Determinism); reviewed ([review](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-037.md)) and checked on the PC
+     and Linux; pending: the sums and benches on the Old 3DS XL, and a probe of how the console flushes tiny floats). The simulator's
+     flush mode is asked for (`NNH_SIM_SUBNORMALS=flush`), not the default, until the maintainer has seen three unit
+     tests that differ with it ([plan](Spec-037-Deterministic-Logic-Kit-Plan#ac-8-report)); part B later
+   - [x] [035 Audio for speech and mixing](Spec-035-Audio-Speech-And-Mixing): part A implemented,
+     **console checks pending** (2026-12-07: D60; [plan](Spec-035-Audio-Speech-And-Mixing-Plan),
+     [tasks](Spec-035-Audio-Speech-And-Mixing-Tasks)): the `Interface` group, ducks by call and by rule, voice
+     fades and position, `SoundChannel`, music from memory, `audio::sound_info` (experimental parts of
+     [audio](API-Audio)); `examples/audio` gains a speech page, a self-check (`2611094F`) and a bench; reviewed
+     ([review](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-035.md)) and checked on the PC and Linux; pending: `speech.nnhs` and `bench.nnhs` on the Old 3DS XL (the 60 Hz verdict, the costs for
+     the API page, by ear: a smooth duck, no click); part B (the build converts audio, DSP-ADPCM speech: D61) later
+   - [x] [036 Dialogue lines and cutscene presentation](Spec-036-Dialogue-And-Cutscenes): implemented,
+     **console checks pending** (part A, 2026-12-07: D62, D63; [plan](Spec-036-Dialogue-And-Cutscenes-Plan),
+     [tasks](Spec-036-Dialogue-And-Cutscenes-Tasks)): the experimental [dialogue](API-Dialogue) header (a line
+     queue timed in whole frames with voices on a `SoundChannel`, a cinematic mode with bars, its own input blocker,
+     advance and skip, the ready subtitle), stable text additions (a line window and `max_chars` in `TextOptions`,
+     `gfx::measure_lines`, `Ui::set_reveal_chars`), `examples/dialogue` (self-check `30B775F9`), the guide
+     [Dialogue and cutscenes](Guide-Dialogue-And-Cutscenes); reviewed ([review](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-036.md)) and checked on
+     the PC and Linux; pending: `check.nnhs` and `bench.nnhs` on the Old 3DS XL (the sum, 60 Hz, the update costs, by
+     eye and ear: the subtitle keeps pace with the voice); part B (the bars' stereo depth with 041, pages from 039's
+     cache) later
+   - [x] [040 3D presentation](Spec-040-3d-Presentation): implemented, **console checks pending** (part A,
+     2026-12-07: D64, D65; [plan](Spec-040-3d-Presentation-Plan), [tasks](Spec-040-3d-Presentation-Tasks)): billboards (`reserve_billboards`,
+     `draw_billboard`, screen/axis facing, sizes in pixels) batched into one submission per run, `make_quad` and
+     `facing_rotation`, `AlphaMode::Add`, draw groups (background at infinity, overlays over everything), near and
+     distance fades, `Stats3D::submissions`; `examples/models` presentation page, self-check `02D1A0A8`,
+     `presentation.nnhs` PASS in the simulator and on Linux, [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-040.md); pending: on the Old 3DS XL
+     `presentation.nnhs` (probes, mono and stereo, the maintainer's yes/no per page) and `presentation_bench.nnhs`
+     (costs into gfx3d.md), spec 026's `bench.nnhs` again (the shader's fade on every vertex), with the part B spikes; part B (fog, saturation) after them
+   - [x] [041 Stereo comfort and depth for 2D](Spec-041-Stereo-Comfort): implemented, **console checks
+     pending** (part A, 2026-12-08: D66, D67; [plan](Spec-041-Stereo-Comfort-Plan),
+     [tasks](Spec-041-Stereo-Comfort-Tasks)): the numbers of stereo as pure functions (`gfx3d::parallax` equals
+     the per-eye `to_screen` difference bit for bit), 2D layers and draws at a depth in a new experimental
+     `<nnh/stereo.hpp>` (whole-pixel shifts per eye), comfort limits the engine keeps (`max_pop_out`: a cut at the
+     comfort depth with spec 040's near fade; `max_behind`: a separation cap), a Debug/Development readout with HUD
+     zones, `screenshot NAME anaglyph` and `nnh run --pc --eye`; `examples/models` comfort page, self-check
+     `84ADFF09`, `comfort.nnhs` PASS in the simulator (pc-debug and pc-dev),
+     [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-08-spec-041.md) and checked on Linux; pending: on the Old 3DS XL `comfort.nnhs` (sum, readout, five PNGs, six yes/no answers),
+     `comfort_bench.nnhs` (costs into gfx3d.md) and `stereo.nnhs`/`presentation.nnhs` again; part B (stereo for
+     2D-only games) after that console run
+   - [x] [039 Cached text and textures that change](Spec-039-Cached-Text-And-Dynamic-Textures): implemented,
+     **console checks pending** (part A, 2026-12-08: D68, D69; [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-08-spec-039.md), Linux checks passed; [plan](Spec-039-Cached-Text-And-Dynamic-Textures-Plan),
+     [tasks](Spec-039-Cached-Text-And-Dynamic-Textures-Tasks)): the experimental [text cache](API-Text-Cache)
+     (texts composed once into coverage pages, one quad per line and layer with `draw_text`'s pixels, colours at the draw,
+     windows of wrapped lines, glyphs when full with a log of what would have been enough, languages and font reloads
+     followed through a core text counter) and [textures changed in code](API-Texture-Pixels) (`create_texture`,
+     `update_texture`; the contract's `texture_update` and `texture_read_alpha`); the `.nnhs` line
+     `expect-same-picture`; `examples/text` cached page (`cached.nnhs` PASS in the simulator: glyphs and cache the same
+     picture) and HUD bench, `examples/pixels` (self-check `FBD3587B`, `check.nnhs` PASS: an update after the frame's
+     draws shows in that frame, in 2D and on a 3D material); pending: on the Old 3DS XL `cached.nnhs`,
+     `cached_bench.nnhs` (the cached HUD ≥ 1 ms cheaper a frame, caching 200 characters), `pixels` `check.nnhs` and
+     `bench.nnhs` (the Q9 spike: the cost per pixel and of the flush), numbers into the API pages; part B (UI labels,
+     font roles, colour fonts) after that run
+   - [ ] [038 Measuring a frame](Spec-038-Measuring-A-Frame): planned 2026-12-08 (D70, D71; [plan](Spec-038-Measuring-A-Frame-Plan), [tasks](Spec-038-Measuring-A-Frame-Tasks)); **part A implemented, console checks pending** (2026-12-08, on the PC and Linux, [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-038.md): the frame meter and its verdict, the headroom probe with the `.nnhs` line `headroom`, the frame's parts, scopes by name, the `new` count with `COUNT_NEW`, VRAM with the targets, the overlay's Frame page, the model report; `examples/foundation` news check, `examples/models` frame probe page, platformer on the engine's meter); part B (measured "Costs") after its console run
+   - [ ] [042 3D motion and collision](Spec-042-3d-Motion-And-Collision): planned 2026-12-08 (D72, D73; [plan](Spec-042-3d-Motion-And-Collision-Plan), [tasks](Spec-042-3d-Motion-And-Collision-Tasks)): a curve moved along by distance with a cursor and speed profiles, 3D shape tests in `nnh::collision` over the game's spheres with layer masks, `Vec3` and `Quat` tweens, `Vec3` fields and checked model references in data assets, `examples/rail`; **part A implemented, console checks pending** (2026-12-08, on the PC; self-check `394CAD74`, curve golden `AD36DDF5`, ray golden `8D488E6F`; `examples/rail` `check.nnhs` PASS in the simulator; [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-042.md) with the final Linux pass the same day); part B (a 3D camera rig, 3D parent-and-child transforms: their own specs) later
 2. **M9 — 3DS hardware features.** Interfaces that cover every 3DS feature a homebrew game can use. Each one follows
    the usual path (spec → plan → tests → PC simulator stand-in → console check) and is exposed through
    `nnh::system::has(Capability::...)` so games can test for it:

@@ -28,8 +28,10 @@ NNHGE is a **portable core** plus **one library per system** that plugs into it.
   math. It never includes a system SDK header.
 - **Platform contract**: small headers (`nnh/platform/video.hpp`, `input.hpp`, `time.hpp`, `fs.hpp`,
   `log.hpp`, `crash.hpp`, `system.hpp`, `remote.hpp` (spec 013, Debug/Development only: bytes to and from the PC
-  that started the game, and reading the screens back), ...) declaring the functions a system library must provide,
-  each documented with its exact behaviour.
+  that started the game, and reading the screens back), `float_env.hpp` (spec 037, D59: whether floats too small to be
+  normal are treated as zero, as the 3DS does, and the CPU's flags that say it happened; **the one area callable before
+  `init()`**: it touches only the calling thread's float control word), ...) declaring the functions a system library
+  must provide, each documented with its exact behaviour.
 - **`nnh::platform_<system>`**: a static library implementing the whole contract for one system, with its
   own folder, CMake target, README, extension headers and notes.
 
@@ -41,6 +43,22 @@ libraries at runtime, and each build only ever has one platform). This is the Br
 the linker ([patterns.md](Architecture-Patterns)).
 
 Games link one target, `nnh::engine`, which is `nnh::core` + the selected platform.
+
+Spec 039 (D69, implemented): video has `texture_update` (a rectangle of an RGBA or coverage texture made by the
+platform, written when the GPU uses no submitted frame: 3DS Morton-order writes in linear memory and a data-cache
+flush of the tile rows touched, PC `SDL_UpdateTexture` and the CPU rasteriser's copy, the fake its copies) and
+`texture_read_alpha` (coverage read back exactly: the 3DS from its `GPU_LA4` nibbles, the PC from a kept copy), each
+in its own file per platform (`texture_update_<system>.cpp`) and declared at the end of `video.hpp`; a game that
+never changes a texture or caches a text links neither. Conformance: `test_texture_update_fake.cpp`,
+`test_texture_update_pc.cpp`.
+
+Spec 038 (D70, D71, implemented, console checks pending): three queries, each with an "unknown"/0 answer —
+`frame_times_judged()` (system.hpp: the 3DS true, the simulator false; core ANDs it with "not a Debug build" for the 60 Hz
+verdict), `gpu_frame_time(ns)` (video.hpp, declared last: the 3DS from citro3d's `C3D_GetDrawingTime()`, the PC false) and
+`region_reserved(region)` (memory.hpp: the render targets' VRAM, computed from their sizes and formats by
+`engine/platforms/shared/target_bytes.hpp`; the PC reports the 3DS's numbers). One file per platform
+(`measure_<system>.cpp`); the fake sets each, steps its clock per read (`set_time_step_per_read`) or per `begin_frame()`
+(`set_begin_frame_wait`). Conformance: `test_measure_pc.cpp`.
 
 Spec 029 (D49/D50, implemented): video has `texture_create_alpha` (8-bit coverage in multiples of 17, drawn as white
 texels of that alpha: 3DS `GPU_LA4`, PC RGBA8 accounted as 1 byte per pixel, the fake a copy) and system has
@@ -86,7 +104,8 @@ engine/platforms/<system>/src/<area>_<system>.cpp
 engine/platforms/<system>/include/nnh/<system>/...   extension headers (optional)
 engine/platforms/<system>/README.md            requirements, limits, capabilities, setup
 engine/platforms/shared/                       code reused by several platforms (e.g. stdio_fs.cpp: the fs
-                                               contract on C stdio, used by pc and 3ds)
+                                               contract on C stdio, used by pc and 3ds; float_env_host.cpp: the
+                                               host CPU's float mode, used by pc and fake)
 ```
 
 ## Adding a new system (e.g. Switch)

@@ -90,19 +90,113 @@ The first release, 1.0, will hold everything below (`main` says `1.0.0-dev` unti
   what to use instead; deprecated `nnh_add_game()` keywords print a CMake deprecation warning and still work
   ([version.md](API-Version#deprecating-an-api)).
 - The 1.x promise: what stays stable, what is experimental, what may change ([stability.md](API-Stability)).
+- Part of a text drawn with the layout of the whole text: `TextOptions::first_line` and `line_count` (a window of
+  wrapped lines, without an ellipsis), `max_chars` (only the first characters, each where the whole text puts it; spaces
+  dropped at a wrap count), `gfx::measure_lines` (a record per wrapped line), and `Ui::set_reveal_chars` for labels in
+  the same unit: typewriters and pages where no word moves ([text.md](API-Text#drawing-part-of-a-text); spec
+  [036](Spec-036-Dialogue-And-Cutscenes)).
+
+### Changed
+
+- A data type over 16 KiB is now refused by the build's schema step, with its size, the limit and its three largest
+  members, instead of a compile error without numbers; `data.md` lists the size of every field kind
+  ([data.md](API-Data#sizes); spec [042](Spec-042-3d-Motion-And-Collision)).
+
+- `nnh::mem::region_stats(MemRegion::Vram)` now includes the render targets the engine holds in video memory (under the
+  engine tag `targets`): on the console it read 0 before; the simulator reports the console's numbers
+  ([memory.md](API-Memory#what-each-region-s-stats-count); spec [038](Spec-038-Measuring-A-Frame)).
+- The debug overlay's SELECT + R cycle is Stats → Frame → Tunables → Watches (the Frame page is new): the Tunables page
+  is two presses away ([debug.md](API-Debug); spec [038](Spec-038-Measuring-A-Frame)).
+- The PC simulator warns, in Debug and Development builds, the first time a frame of the game computes or reads a float
+  too small to be normal ("subnormal", below about 1.2e-38): the 3DS treats such floats as zero, so the result may
+  differ on the console. `NNH_SIM_SUBNORMALS=flush` makes a run treat them as zero too, in every preset
+  ([simulator.md](API-Simulator#subnormal-floats), [determinism](Guide-Determinism); spec
+  [037](Spec-037-Deterministic-Logic-Kit)).
 
 ### Fixed
+
+- `load_sound` of an Ogg Vorbis file larger than 16 KB read its file bytes through a pointer that was no longer valid
+  while decoding (it usually worked by luck); found by AddressSanitizer with spec 035's tests.
 
 - 3DS: after a 3D pass whose last draw was an opaque or cut-out material, the 2D drawn later on both screens (text,
   sprites with transparent pixels) lost its transparency for as long as 3D passes kept ending that way: text showed as
   solid blocks. The 3D pass now restores citro2d's blending ([devkitpro-3ds.md](Tech-Devkitpro-3ds)).
+- 3DS: a mesh without vertex colours (a glTF model without `COLOR_0`, `make_sphere`, `create_mesh` without `.colors`),
+  or one drawn with `vertex_colors = false`, drawn after a mesh with both texture coordinates and vertex colours in the same 3D pass was dark and blotchy instead
+  of drawn as white × its material. The 3D pass now sends the fixed white (and the fixed texture coordinates, which
+  went to the wrong attribute for meshes with colours and no texture coordinates) whenever the vertex format changes
+  ([devkitpro-3ds.md](Tech-Devkitpro-3ds)).
+- 3DS: a mesh with vertex colours drawn with `vertex_colors = false` (and no texture coordinates) was not drawn at all.
+  The 3D pass now names the vertex bytes it skips as padding ([devkitpro-3ds.md](Tech-Devkitpro-3ds)).
 
 ### Experimental
 
 - 3D: meshes from code or glTF, materials, lights and a 3D camera on the top screen, mono and stereo
   ([mesh.md](API-Mesh), [gfx3d.md](API-Gfx3d); spec [026](Spec-026-3d-Foundation)). The 3D
   maths (`<nnh/math3d.hpp>`) is stable. Probe pixels (`gfx3d::request_probes`) can read the bottom screen too.
+- 3D presentation: camera-facing billboards (`gfx3d::reserve_billboards`, `draw_billboard`: screen- or axis-facing,
+  sized in world units or screen pixels, one submission for a run of the same material), `make_quad` and
+  `gfx3d::facing_rotation`, additive blending (`AlphaMode::Add`), draws over everything (`DrawGroup3D::Overlay`) and
+  at infinity (`DrawGroup3D::Background`: a sky of any size, never cut by the far plane), fades near the camera and by
+  distance (`DrawOptions3D::near_fade`, `fade_start`, `fade_end`), `Stats3D::submissions` and `max_billboards`
+  ([gfx3d.md](API-Gfx3d#presentation), guide [models](Guide-Models#presentation-patterns); spec
+  [040](Spec-040-3d-Presentation) part A; console checks pending). A `.nnhmesh` material may now hold alpha
+  mode 3 (`Add`).
+- Stereo comfort and 2D at a depth: the numbers of stereo (`gfx3d::parallax`, `depth_at_parallax`, `view_depth`,
+  `pixels_per_unit`, `visible_size`, `set_stereo_intent`, `comfort_depth`), comfort limits the engine keeps
+  (`StereoSettings::max_pop_out`, `max_behind`, `comfort_fade`), a top layer at a view depth (`gfx3d::set_layer_depth`),
+  a Debug/Development readout with HUD zones (`gfx3d::stereo_readout`, `set_hud_zones`), and 2D layers and draws at a
+  parallax in the new `<nnh/stereo.hpp>` (`set_layer_parallax`, `ParallaxScope`, `eye_shift`)
+  ([stereo.md](API-Stereo), [gfx3d.md](API-Gfx3d#comfort), guide
+  [models](Guide-Models#comfortable-stereo); spec [041](Spec-041-Stereo-Comfort) part A; console
+  checks pending). Stable from this release: `screenshot NAME anaglyph` in `.nnhs` scripts (an anaglyph and a
+  side-by-side pair of the top screen) and `nnh run --pc --eye left|right|anaglyph`.
+- Cheap static 2D: a text cache (`<nnh/text_cache.hpp>`: `TextCache`, `CachedText`) that keeps a piece of text as
+  coverage in pages it made once and draws it as one quad per line, with the pixels `draw_text` gives (any colour at
+  the draw, pages of a wrapped text, languages and hot-reloaded fonts followed, glyphs when full), and textures made
+  and changed in code (`<nnh/texture_pixels.hpp>`: `create_texture`, `update_texture`, `texture_pixel_stats`)
+  ([text-cache.md](API-Text-Cache), [texture-pixels.md](API-Texture-Pixels); spec
+  [039](Spec-039-Cached-Text-And-Dynamic-Textures) part A; console checks pending). Stable from this release:
+  `expect-same-picture NAME_A NAME_B` in `.nnhs` scripts (two different screenshots, each taken once). `nnh::mem` counts 47 tags apart (was 31).
+- Measuring a frame: the engine's frame meter and its 60 Hz verdict (`profile::FrameMeter`: frames rounded to whole
+  display slots, slots lost, late frames, stalls; "measured only" in the simulator and in Debug builds), the headroom
+  probe (`profile::headroom_start`, `busy`), the frame's parts with the GPU's share where the system measures it
+  (`profile::frame_parts`, `can_measure_gpu`), a profile scope by name (`profile::scope`), the `operator new` count
+  (`nnh_add_game(... COUNT_NEW)` or `profile::note_new()`; `new_calls_last_frame`, `new_calls`), the VRAM the platform
+  holds (`mem::region_reserved`, `engine_targets_tag`), the overlay's Frame page, and a report of each converted model's
+  numbers in the build folder (`nnh-assetc mesh --report`) ([profile.md](API-Profile),
+  [memory.md](API-Memory); spec [038](Spec-038-Measuring-A-Frame) part A; console checks pending).
+  Stable from this release: the `.nnhs` line `headroom [window N] [grid MS] [strict] [expect >= MS] [within N]`, the
+  typed `headroom` command of `nnh run`, and the `nnh_add_game()` keyword `COUNT_NEW`.
+- 3D motion and collision: curves through the game's points moved along by distance with a tested accuracy (`Curve3`:
+  positions, tangents, a frame, the nearest point; `CurveCursor` with a speed profile and Stop/Loop/Bounce ends), tests
+  between spheres, boxes, planes, rays, segments and moving spheres with spec 019's layer bits over the game's own
+  spheres (`<nnh/collision3d.hpp>`; `Sphere` and `Aabb3` moved there from `<nnh/mesh.hpp>`, which includes it),
+  `Vec3` and `Quat` tweens, and `nnh::Vec3` fields and `data::MeshRef` model references in data assets
+  ([curve.md](API-Curve), [collision3d.md](API-Collision3d), [tween.md](API-Tween#3d-values),
+  [data.md](API-Data); spec [042](Spec-042-3d-Motion-And-Collision) part A; console checks pending).
+  Stable from this release: the written forms `at = [x, y, z]` and `model = "models/drone"` in data files.
 - Live values: tunables and watches on the debug overlay and through `nnh run` ([live.md](API-Live); spec
   [030](Spec-030-Live-Values)).
 - Hot reload of assets under `nnh run`, and the queries that tell a game what was reloaded
   ([assets.md](API-Assets#hot-reload); spec [031](Spec-031-Hot-Reload-Assets)).
+- A deterministic game-logic kit: seeded random numbers and a stateless hash (`<nnh/random.hpp>`), a checksum of game
+  state printed like the examples' sums (`<nnh/checksum.hpp>`), `approach` and `smooth` that land on their target
+  (`<nnh/smooth.hpp>`), step clocks for slow motion and hit-stop with blended drawing (`<nnh/step_clock.hpp>`), their 3D
+  forms (`<nnh/logic3d.hpp>`), and the console's float mode for host tests with a count of the frames that met a
+  subnormal (`<nnh/floats.hpp>`): the same results on the PC and the 3DS ([random.md](API-Random),
+  [checksum.md](API-Checksum), [smooth.md](API-Smooth), [step-clock.md](API-Step-Clock),
+  [logic3d.md](API-Logic3d), [floats.md](API-Floats); guide
+  [determinism](Guide-Determinism); spec [037](Spec-037-Deterministic-Logic-Kit)).
+- Audio for speech and mixing: an `Interface` group (`kAudioGroupCount` is now 4), ducks that lower a group apart from
+  the player's volumes (by call, or by rule while another group sounds, with attack, hold and release in whole
+  frames), voice fades that run during scene transitions, a voice's position, `SoundChannel` (one voice at a time, a
+  new line replacing the old quietly), music from memory with the streamed music's loop points and crossfades, and a
+  sound's length and size without loading it (`audio::sound_info`, also over bytes in host tests); `LimitReached` now
+  names the size and `kMaxSoundBytes` ([audio.md](API-Audio); spec
+  [035](Spec-035-Audio-Speech-And-Mixing)).
+- Dialogue lines and cutscenes (`<nnh/dialogue.hpp>`): a queue of lines that lasts as long as each line's voice clip
+  or its length, reveals it letter by letter, plays its voice and can be cut, advanced and paused, with events and the
+  same frames with or without sound; a cinematic mode with letterbox bars, the game's controls blocked and advance and
+  skip buttons; a ready subtitle that draws a line as pages ([dialogue.md](API-Dialogue); guide
+  [dialogue and cutscenes](Guide-Dialogue-And-Cutscenes); spec [036](Spec-036-Dialogue-And-Cutscenes)).

@@ -73,8 +73,18 @@ May change in any release, for the reason given:
 Parts no real game used before 1.0. An experimental part says so in its header comment and at the top of its API page
 (`Experimental in 1.x`); it may change in a minor release, and every such change is listed under `### Experimental` in
 the changelog's notes for that release. It becomes stable in a minor release, by a changelog entry and an edit of this
-page, never silently. Today: 3D (`<nnh/mesh.hpp>`, `<nnh/gfx3d.hpp>`), live values (`<nnh/live.hpp>`) and the hot-reload
-queries of `<nnh/assets.hpp>`.
+page, never silently. Today: 3D (`<nnh/mesh.hpp>`, `<nnh/gfx3d.hpp>`), live values (`<nnh/live.hpp>`), the hot-reload
+queries of `<nnh/assets.hpp>`, spec 035's mixer additions to `<nnh/audio.hpp>` (ducks, fades, the channel, music from
+memory, sound facts, the Interface group) and the deterministic game-logic kit (`<nnh/random.hpp>`, `<nnh/checksum.hpp>`,
+`<nnh/smooth.hpp>`, `<nnh/step_clock.hpp>`, `<nnh/logic3d.hpp>`, `<nnh/floats.hpp>`) and dialogue
+(`<nnh/dialogue.hpp>`: the line queue, the cinematic mode and the ready subtitle; spec 036's text additions to
+`<nnh/gfx.hpp>` and `<nnh/ui.hpp>` are stable) and 2D at a stereo depth (`<nnh/stereo.hpp>`, spec 041; its
+`screenshot NAME anaglyph` script option and `nnh run --eye` are stable from their release) and cheap static 2D
+(`<nnh/text_cache.hpp>`, `<nnh/texture_pixels.hpp>`, spec 039; its `expect-same-picture` script line is stable from its
+release) and 3D motion and collision (`<nnh/curve.hpp>`, `<nnh/collision3d.hpp>`, spec 042; its `Vec3`/`Quat` tween
+kinds in `<nnh/tween.hpp>` and its `Vec3` fields and `MeshRef` in `<nnh/data.hpp>` are experimental C++, while their
+written forms in data files, `at = [x, y, z]` and `model = "models/drone"`, are source input and stable from their
+release).
 
 ## Deprecation
 
@@ -112,45 +122,57 @@ marker fails the check.
 | `<nnh/app.hpp>` | stable | [app.md](API-App) |  |
 | `<nnh/assert.hpp>` | stable | [assert.md](API-Assert) |  |
 | `<nnh/assets.hpp>` | stable with experimental parts | [assets.md](API-Assets) | the hot-reload queries `reload_count()`, `reloaded()`, `reloaded_paths()` and `AssetsReloaded` are experimental (spec 031); the rest is stable |
-| `<nnh/audio.hpp>` | stable | [audio.md](API-Audio) |  |
+| `<nnh/audio.hpp>` | stable with experimental parts | [audio.md](API-Audio) | spec 035's additions are experimental: `AudioGroup::Interface` (and `kAudioGroupCount` 4), `Duck`, `duck`/`release_duck`/`duck_level`/`duck_while`/`stop_ducking`, `fade`/`fade_out`/`position`, `SoundChannel`, `music::play`/`crossfade` with a `Sound`, `sound_info`/`SoundInfo`/`kMaxSoundBytes`/`kMaxDuckRules`; the rest is stable |
 | `<nnh/build.hpp>` | stable | [build.md](API-Build) |  |
 | `<nnh/camera.hpp>` | stable | [camera.md](API-Camera) |  |
+| `<nnh/checksum.hpp>` | experimental | [checksum.md](API-Checksum) | the deterministic game-logic kit (spec 037): no game has used the public form before 1.0 |
 | `<nnh/collision.hpp>` | stable | [collision.md](API-Collision) |  |
-| `<nnh/data.hpp>` | stable | [data.md](API-Data) |  |
+| `<nnh/collision3d.hpp>` | experimental | [collision3d.md](API-Collision3d) | 3D shape tests (spec 042): no game has used the public form before 1.0; `Sphere` and `Aabb3` moved here from `<nnh/mesh.hpp>` |
+| `<nnh/curve.hpp>` | experimental | [curve.md](API-Curve) | 3D curves and `CurveCursor` (spec 042): no game has used the public form before 1.0 |
+| `<nnh/data.hpp>` | stable with experimental parts | [data.md](API-Data) | spec 042's additions are experimental: `nnh::Vec3` members and `data::MeshRef` with `path(MeshRef)`; their written forms (`[x, y, z]`, a model path) are stable source input; the rest is stable |
 | `<nnh/debug.hpp>` | stable | [debug.md](API-Debug) |  |
+| `<nnh/dialogue.hpp>` | experimental | [dialogue.md](API-Dialogue) | spec 036: the line queue, the cinematic mode and the ready subtitle; no second game has used them yet |
 | `<nnh/ease.hpp>` | stable | [tween.md](API-Tween) |  |
 | `<nnh/entities.hpp>` | stable | [entities.md](API-Entities) |  |
 | `<nnh/events.hpp>` | stable | [events.md](API-Events) |  |
+| `<nnh/floats.hpp>` | experimental | [floats.md](API-Floats) | the float mode's scope and the subnormal watch (spec 037) |
 | `<nnh/font.hpp>` | stable | [fonts.md](API-Fonts) |  |
 | `<nnh/fs.hpp>` | stable | [fs.md](API-Fs) |  |
-| `<nnh/gfx.hpp>` | stable | [gfx.md](API-Gfx) |  |
-| `<nnh/gfx3d.hpp>` | experimental | [gfx3d.md](API-Gfx3d) | 3D (spec 026): no game has used it before 1.0 |
+| `<nnh/gfx.hpp>` | stable | [gfx.md](API-Gfx) | spec 036's `TextOptions::first_line`/`line_count`/`max_chars`, `TextLine` and `measure_lines` were born stable |
+| `<nnh/gfx3d.hpp>` | experimental | [gfx3d.md](API-Gfx3d) | 3D (spec 026; presentation options, spec 040; the numbers of stereo, comfort limits, `set_layer_depth` and the readout, spec 041): no game has used it before 1.0 |
 | `<nnh/hierarchy.hpp>` | stable | [hierarchy.md](API-Hierarchy) |  |
 | `<nnh/input.hpp>` | stable | [input.md](API-Input) |  |
 | `<nnh/live.hpp>` | experimental | [live.md](API-Live) | Development tooling (spec 030), young; nothing in a shipped game depends on it |
 | `<nnh/localization.hpp>` | stable | [localization.md](API-Localization) |  |
 | `<nnh/log.hpp>` | stable | [log.md](API-Log) |  |
+| `<nnh/logic3d.hpp>` | experimental | [logic3d.md](API-Logic3d) | the 3D forms of the kit (spec 037) |
 | `<nnh/math.hpp>` | stable | [math.md](API-Math) |  |
 | `<nnh/math3d.hpp>` | stable | [math3d.md](API-Math3d) | plain value types with the same bits everywhere |
-| `<nnh/memory.hpp>` | stable | [memory.md](API-Memory) |  |
-| `<nnh/mesh.hpp>` | experimental | [mesh.md](API-Mesh) | 3D (spec 026): no game has used it before 1.0 |
+| `<nnh/memory.hpp>` | stable with experimental parts | [memory.md](API-Memory) | `region_reserved()` and `engine_targets_tag()` are experimental (spec 038); the rest is stable |
+| `<nnh/mesh.hpp>` | experimental | [mesh.md](API-Mesh) | 3D (spec 026; `make_quad`, `AlphaMode::Add`, spec 040): no game has used it before 1.0 |
 | `<nnh/nnh.hpp>` | stable |  | the umbrella header: includes the headers it lists |
 | `<nnh/particles.hpp>` | stable | [particles.md](API-Particles) |  |
 | `<nnh/pathfinding.hpp>` | stable | [pathfinding.md](API-Pathfinding) |  |
 | `<nnh/pool.hpp>` | stable | [pool.md](API-Pool) |  |
 | `<nnh/prefabs.hpp>` | stable | [prefabs.md](API-Prefabs) |  |
-| `<nnh/profile.hpp>` | stable | [profile.md](API-Profile) |  |
+| `<nnh/profile.hpp>` | stable with experimental parts | [profile.md](API-Profile) | spec 038's additions are experimental: `FrameMeter`, `MeterCounts`, `MeterSettings`, `Verdict`, `kDisplaySlot`, `kMeterLineChars`, `frames_judged`, `last_frame_interval`, the headroom probe (`HeadroomDesc`, `HeadroomResult`, `HeadroomState`, `headroom_start`/`cancel`/`result`, `format`), `busy`, `FrameParts`, `frame_parts`, `can_measure_gpu`, `scope`, `counting_new`, `new_calls_last_frame`, `new_calls`, `note_new`; the scopes and `slowest` are stable; the engine's scope names are not part of the promise |
+| `<nnh/random.hpp>` | experimental | [random.md](API-Random) | spec 037; the sequences of `Random` and `hash` are frozen for 1.x by the changelog entry that declares the header stable, not before |
 | `<nnh/result.hpp>` | stable | [result.md](API-Result) |  |
 | `<nnh/saves.hpp>` | stable | [saves.md](API-Saves) |  |
 | `<nnh/scene.hpp>` | stable | [scene.md](API-Scene) |  |
+| `<nnh/smooth.hpp>` | experimental | [smooth.md](API-Smooth) | spec 037 |
+| `<nnh/step_clock.hpp>` | experimental | [step-clock.md](API-Step-Clock) | spec 037 |
+| `<nnh/stereo.hpp>` | experimental | [stereo.md](API-Stereo) | 2D at a stereo depth (spec 041, D66): no game has used it yet; `<nnh/gfx.hpp>` is unchanged |
 | `<nnh/system.hpp>` | stable | [system.md](API-System) |  |
+| `<nnh/text_cache.hpp>` | experimental | [text-cache.md](API-Text-Cache) | cached text (spec 039, D68): no game has used it yet; `<nnh/gfx.hpp>` is unchanged |
 | `<nnh/texture.hpp>` | stable | [texture.md](API-Texture) |  |
+| `<nnh/texture_pixels.hpp>` | experimental | [texture-pixels.md](API-Texture-Pixels) | textures made and changed in code (spec 039, D69); `<nnh/texture.hpp>` is unchanged |
 | `<nnh/tilemap.hpp>` | stable | [tilemap.md](API-Tilemap) |  |
 | `<nnh/time.hpp>` | stable | [time.md](API-Time) |  |
 | `<nnh/transform.hpp>` | stable | [transform.md](API-Transform) |  |
 | `<nnh/transition.hpp>` | stable | [transition.md](API-Transition) |  |
-| `<nnh/tween.hpp>` | stable | [tween.md](API-Tween) |  |
-| `<nnh/ui.hpp>` | stable | [ui.md](API-Ui) |  |
+| `<nnh/tween.hpp>` | stable with experimental parts | [tween.md](API-Tween) | `nnh::Vec3` and `nnh::Quat` as tween values are experimental (spec 042); the rest is stable |
+| `<nnh/ui.hpp>` | stable | [ui.md](API-Ui) | spec 036's `Ui::set_reveal_chars` was born stable |
 | `<nnh/version.hpp>` | stable | [version.md](API-Version) | the version itself and `NNH_DEPRECATED` |
 | `<nnh/3ds/console.hpp>` | stable | [3ds-extensions.md](API-3ds-Extensions) | 3DS extension header |
 | `<nnh/3ds/launch.hpp>` | stable | [3ds-extensions.md](API-3ds-Extensions) | 3DS extension header |

@@ -20,7 +20,10 @@ The services every other module relies on. Each is its own small module with one
 | system | `<nnh/system.hpp>` | Capability queries, system info | [platforms.md](Architecture-Platforms) |
 
 Each module's system-specific part (clock source, file APIs, log sinks, crash hooks) is a function of the
-platform contract, implemented by each platform library ([platforms.md](Architecture-Platforms)).
+platform contract, implemented by each platform library ([platforms.md](Architecture-Platforms)). The float environment is one
+more such part (spec 037, D59; contract area `nnh/platform/float_env.hpp`): the simulator can treat subnormal floats as
+zero, as the 3DS does (`NNH_SIM_SUBNORMALS=flush`), core counts the game frames whose arithmetic met one (Debug/Development), and games reach the
+mode through `<nnh/floats.hpp>` ([api/floats.md](API-Floats), guide [Determinism](Guide-Determinism)).
 
 Dependency order (lower first): time → log → assert/result → memory → fs → debug overlay/profiler.
 No foundation module depends on the event bus or scenes.
@@ -65,6 +68,10 @@ may display the flavor but shouldn't branch gameplay on it.
 - At shutdown (Debug/Development), any live allocation is reported per tag: a leak list.
 - Per-frame code must not allocate (constitution V). An assert for "load-time only" tags allocating
   during a frame is a possible later addition.
+- Spec 038 (D71): the bytes a platform holds outside `alloc()` (the 3DS's render targets in VRAM) are in the region's
+  stats under the engine tag `targets`; `operator new` calls (outside these stats) are counted when a game asks
+  (`COUNT_NEW`, [profile.md](API-Profile#operator-new-experimental)), and the profile header measures a frame:
+  the 60 Hz meter, the frame's parts and the headroom probe (D70).
 
 ## Further reading
 

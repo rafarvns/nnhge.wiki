@@ -112,6 +112,11 @@ Spec 004, [rendering.md](Architecture-Rendering). Files: `texture_3ds.cpp`, `dra
   with four variants of the font (flipping tiles and/or rows gave scrambled or upside-down glyphs). The
   font is a good test pattern: each glyph is exactly one tile. No citro2d text (`C2D_TextBuf`): all text
   is engine sprites.
+- **Changing pixels** (spec 039, `texture_update_3ds.cpp`): the same layout written in place for a rectangle of an
+  RGBA8 or LA4 texture (`0xF0 | coverage / 17`), then `GSPGPU_FlushDataCache` of the rows of tiles touched (one
+  contiguous run); `texture_read_alpha` reads the LA4 nibble back × 17. Core calls it only when the GPU draws no
+  submitted frame (D69). Its cost per pixel and the flush's are measured by `examples/pixels` `bench.nnhs` (console run
+  pending).
 
 ## 3D drawing (spec 026, what our backend does)
 
@@ -131,7 +136,8 @@ Spec 004, [rendering.md](Architecture-Rendering). Files: `texture_3ds.cpp`, `dra
   and normal matrices, then — each only when it changes in the pass (`pass_cache3d.hpp`; citro3d itself resends what it
   is given: a vertex buffer costs 40 command words on every `C3D_GetBufInfo`, a `C3D_TexBind` clears the GPU's texture
   cache) — the uv decode and colour scale (base × tint / 255), the attribute layout and vertex buffer of the mesh's
-  vertex format (12/16/20 bytes; missing texture coordinates and colours are fixed attributes, set once per pass),
+  vertex format (12/16/20 bytes; missing texture coordinates and colours are fixed attributes, sent with every layout
+  change: see below),
   texture filter, wrap and binding, combiners, culling, alpha test or blending, then `C3D_DrawElements(GPU_TRIANGLES,
   n, C3D_UNSIGNED_SHORT, …)` from linear memory: 58–66 command words for a run of draws of one mesh (plan 026,
   "Optimisation round"). At the end: touched textures' parameters restored, lighting unbound, alpha test and culling
@@ -142,6 +148,19 @@ Spec 004, [rendering.md](Architecture-Rendering). Files: `texture_3ds.cpp`, `dra
   a pass whose last draw was opaque left every later 2D draw of both screens unblended until the next pass (text glyph
   cells drawn as solid blocks; found on the Old 3DS, guarded by the models check's `2d-after-opaque` probe scenes).
   Any new GPU state a 3D (or other raw citro3d) pass changes must be put back the same way.
+- **Fixed attributes live in attribute slots, and loaders overwrite them**: `C3D_FixedAttribSet(id, …)` takes the
+  attribute's place in the `C3D_AttrInfo` (loaders first, in the order added, then the fixed ones), not the shader's
+  input register. When a later layout makes that slot a loader, the PICA200 loses the fixed value: a layout with uv and
+  colour (four loaders) drawn between two layouts without colour left the second one reading garbage as its colour
+  (dark, blotchy meshes; FB-053, found on the Old 3DS). The pass therefore sends the fixed values again at every layout
+  change, at the slots `ctr::fixed_attribute_slots()` derives from `layout()`'s order (`pass_cache3d.hpp`, tested on
+  the PC). `layout()` compares the slots `AttrInfo_AddFixed` returns with that function and fails `video3d_init` if
+  they differ; the models check's `layouts` probe scene draws all four layouts (1 3 1 2 3 0 1) in one pass.
+- **Vertex buffer padding**: the components given to `BufInfo_Add` must fill the stride. A mesh with colours drawn
+  with `vertex_colors = false` reads 4 bytes less than its vertex holds; with only the loaders named, the Old 3DS drew
+  nothing for it. The pass adds a padding component (`0xC` = 4 bytes … `0xF` = 16) for the skipped bytes:
+  `ctr::vertex_buffer_layout()` (`pass_cache3d.hpp`, tested on the PC). The `layouts` probe checks both padded cases on
+  the console: layout 0 (12 of 16 bytes) and the last layout 1 (16 of 20).
 - **Frame timing**: `C3D_FrameBegin(C3D_FRAME_SYNCDRAW)` (at the start of `nnh::frame()`) waits for the previous
   frame's GPU work and the GPU starts on a frame's commands only in `C3D_FrameEnd`, so a frame's CPU and GPU times add
   up; citro3d's `C3D_UpdateUniforms` scans all 96 float registers of the vertex and the geometry shader at every draw.
@@ -180,6 +199,16 @@ Spec 004, [rendering.md](Architecture-Rendering). Files: `texture_3ds.cpp`, `dra
   Checked on the Old 3DS XL (spec 026, plan "Stage 13 results"): the off-axis projection (`P[0][2] ≠ 0`), the right
   eye's clear and depth and `gfxSet3D` with the slider moving all pass; two eyes cost about 1.8 times one in the
   draw-bound case.
+- **Presentation (spec 040 part A, D64; console checks pending)**: the mesh shader has a fourth per-draw uniform,
+  `fade` (two `{k, c}` pairs after `colorScale`): the vertex colour's alpha × `clamp01(z·k₀ + c₀) × clamp01(z·k₁ + c₁)`
+  of the view z (seven instructions; `{0, 1, 0, 1}` multiplies by exactly 1), so the pass cache's constants run is 12
+  floats (`kPassConstants`). Blending gains additive (`SRC_ALPHA, ONE` for colour, the destination alpha kept) and the
+  pass's blend state gains the depth mode: `Draw3D::depth = 1` (background and overlay draws) is
+  `C3D_DepthTest(false, GPU_ALWAYS, GPU_WRITE_COLOR)`. Billboards are drawn from **dynamic meshes**
+  (`mesh_dynamic_3ds.cpp`): 20-byte vertices and fixed indices in linear memory; core writes a frame's quads before the
+  first `begin_3d` and `mesh_dynamic_written` flushes them from the data cache (`GSPGPU_FlushDataCache`); two meshes
+  alternate by frame, so one is never written while the GPU may read it. A missing flush would show last frame's quads
+  on the console only: the `billboards` page moves every frame to show it.
 - **Never delete a render target inside citro3d's frame**: `C3D_RenderTargetDelete` there is a `svcBreak` (the console
   freezes). At exit core has already waited for the GPU through `finish_frames`, which leaves citro3d inside an empty
   frame, so `video3d_shutdown` deletes no target: `C3D_Fini` frees them all after `shutdown()` closes that frame.
@@ -313,3 +342,15 @@ and read before the romfs, which never changes. `reload_3ds.cpp` opens a receive
 its "shared" open of a packed asset is the plain romfs open (the romfs is read-only, so nothing can replace it under a
 stream). Batches arrive over the same 3dslink log socket as spec 013's messages, paced by the game's ticks (64 KB, then
 48 KB per tick); the transfer rate over Wi-Fi is measured in the console run (plan 031, stage 10).
+
+## Floats on the 3DS (spec 037)
+
+libctru starts the main thread (`__system_initSyscalls`) and every thread it creates (`initThreadVars`) with FPSCR =
+`0x03000000`: **flush-to-zero** and **default NaN** on, round to nearest, no trapped exceptions (read from the installed
+library's disassembly; plan 037). So a float result too small to be normal is zero, a subnormal operand reads as zero,
+and every NaN an operation makes is `7FC00000`. The platform's float area (`float_env_3ds.cpp`) therefore sets
+nothing: the mode is always on. It reads and clears FPSCR's cumulative bits UFC (bit 3) and IDC (bit 7) for
+`nnh::floats::take_subnormal()` in Debug and Development, but the per-frame watch stays off there until the console
+probe (`examples/determinism/tests/probe.nnhs`) has confirmed how those bits behave under flush-to-zero (**console
+checks pending**; part B of spec 037). What the simulator copies and what stays outside the promise:
+[floats.md](API-Floats#what-the-promise-covers), guide [Determinism](Guide-Determinism).
