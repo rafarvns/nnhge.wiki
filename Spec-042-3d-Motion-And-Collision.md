@@ -5,8 +5,9 @@
 
 Status: approved 2026-12-07 (the maintainer approved specs 035–042 together and delegated the order and the open
 questions); the eleven open questions decided 2026-12-08 under that delegation; [plan](Spec-042-3d-Motion-And-Collision-Plan) and
-[tasks](Spec-042-3d-Motion-And-Collision-Tasks) written 2026-12-08 (D72, D73); **part A implemented, console checks pending** (2026-12-08, on the
-PC and Linux; [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-042.md) with the final Linux pass the same day)
+[tasks](Spec-042-3d-Motion-And-Collision-Tasks) written 2026-12-08 (D72, D73); **part A implemented, console and Linux checks passed, budgets set** (2026-12-08,
+on the PC and Linux; [reviewed](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-042.md) with the final Linux pass the same day;
+console on the Old 3DS XL 2026-12-08: `check.nnhs` passed (`394CAD74`), `bench.nnhs` failed the targets and the maintainer set budgets from it on 2026-12-09; its re-run with them passed the same day)
 Author: NNHGE maintainers · Date: 2026-12-07
 Depends on: [spec 026](Spec-026-3d-Foundation) (`Vec3`, `Quat`, `Ray3`, `Sphere`, `Aabb3`, meshes),
 [spec 015](Spec-015-Tweens-And-Timers) (tween sets, the frame clock), [spec 014](Spec-014-Data-Assets)
@@ -237,8 +238,8 @@ All eleven are decided (2026-12-08, under the maintainer's delegation of 2026-12
   32 samples per segment (Simpson's rule per sample) and a fixed three Newton steps inside a sample, the first
   game's method: 4 bytes per sample, about 144 bytes per segment with its point and knot. The samples per segment
   are a description field (8 to 64, default 32), so a game can trade memory for accuracy. The accuracy is checked
-  on the PC (the console computes the same bits); the **cost** is a pending console check
-  (`examples/rail/tests/bench.nnhs`). If 64 position-and-frame queries miss 0.2 ms there, the design's fallback is
+  on the PC (the console computes the same bits); the **cost** was measured on the console
+  (`examples/rail/tests/bench.nnhs`, 2026-12-08: 1.95 ms for 64 queries). If 64 position-and-frame queries miss 0.2 ms there, the design's fallback is
   already built: the cursor keeps its sample index (no binary search per frame), and a smaller table. Why: the
   method the first game measured, whose whole-stage replay matched on the Old 3DS XL; only the cost needs the
   console.
@@ -297,3 +298,8 @@ two written data forms are not):
 7. **An oversized data struct** (FR-15) is refused by the schema check the build already runs (the schema program),
    not by a `static_assert`, so the message can give the struct's size, the limit and its three largest members
    (D73). The game's own sources then compile and the build fails one step later, at the schema.
+8. **AC-11's budgets.** Decided by the maintainer (2026-12-09): the console run (2026-12-08) measured 64
+   position-and-frame queries at 1.95 ms (about 30 µs each; a rail game asks a few a frame), 1,000 ray-sphere tests at
+   1.91 ms, 64 tweens at 0.200 ms (`Vec2`), 0.213 ms (`Vec3`) and 0.273 ms (`Quat`, 1.37 ×); the budgets are 2.5 ms,
+   2.4 ms and 1.7 × (`examples/rail/bench.cpp`). Fewer samples (S = 16) were considered and rejected: the cost is the
+   three Newton steps and the frame, not the table search.

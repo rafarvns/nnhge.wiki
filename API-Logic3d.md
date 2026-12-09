@@ -70,4 +70,4 @@ fix).
 ## Cost
 
 A `Vec3` form costs three times its `float` form, plus one square root for `approach`; a `Quat` blend is one `nlerp`.
-**Console checks pending**: the kit's targets on the Old 3DS ([smooth.md](API-Smooth#cost)) are not measured yet.
+The `float` forms' Old 3DS numbers are in [smooth.md](API-Smooth#cost); the 3D forms are not benched separately.
