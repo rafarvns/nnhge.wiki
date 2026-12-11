@@ -139,7 +139,7 @@ marker fails the check.
 | `<nnh/font.hpp>` | stable | [fonts.md](API-Fonts) |  |
 | `<nnh/fs.hpp>` | stable | [fs.md](API-Fs) |  |
 | `<nnh/gfx.hpp>` | stable | [gfx.md](API-Gfx) | spec 036's `TextOptions::first_line`/`line_count`/`max_chars`, `TextLine` and `measure_lines` were born stable |
-| `<nnh/gfx3d.hpp>` | experimental | [gfx3d.md](API-Gfx3d) | 3D (spec 026; presentation options, spec 040; the numbers of stereo, comfort limits, `set_layer_depth` and the readout, spec 041): no game has used it before 1.0 |
+| `<nnh/gfx3d.hpp>` | experimental | [gfx3d.md](API-Gfx3d) | 3D (spec 026; presentation options, fog and saturation, spec 040; the numbers of stereo, comfort limits, `set_layer_depth` and the readout, spec 041): no game has used it before 1.0 |
 | `<nnh/hierarchy.hpp>` | stable | [hierarchy.md](API-Hierarchy) |  |
 | `<nnh/input.hpp>` | stable | [input.md](API-Input) |  |
 | `<nnh/live.hpp>` | experimental | [live.md](API-Live) | Development tooling (spec 030), young; nothing in a shipped game depends on it |
@@ -149,7 +149,7 @@ marker fails the check.
 | `<nnh/math.hpp>` | stable | [math.md](API-Math) |  |
 | `<nnh/math3d.hpp>` | stable | [math3d.md](API-Math3d) | plain value types with the same bits everywhere |
 | `<nnh/memory.hpp>` | stable with experimental parts | [memory.md](API-Memory) | `region_reserved()` and `engine_targets_tag()` are experimental (spec 038); the rest is stable |
-| `<nnh/mesh.hpp>` | experimental | [mesh.md](API-Mesh) | 3D (spec 026; `make_quad`, `AlphaMode::Add`, spec 040): no game has used it before 1.0 |
+| `<nnh/mesh.hpp>` | experimental | [mesh.md](API-Mesh) | 3D (spec 026; `make_quad`, `AlphaMode::Add`, `Material3D::fog`, spec 040): no game has used it before 1.0 |
 | `<nnh/nnh.hpp>` | stable |  | the umbrella header: includes the headers it lists |
 | `<nnh/particles.hpp>` | stable | [particles.md](API-Particles) |  |
 | `<nnh/pathfinding.hpp>` | stable | [pathfinding.md](API-Pathfinding) |  |
