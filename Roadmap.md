@@ -436,12 +436,12 @@ spec; the order below is a proposal.
      Since 2026-12-09 the simulator and the test runner flush subnormals by default (the maintainer's decision B0;
      `NNH_SIM_SUBNORMALS=keep` keeps them; [plan](Spec-037-Deterministic-Logic-Kit-Plan#ac-8-report)); part B later
    - [x] [035 Audio for speech and mixing](Spec-035-Audio-Speech-And-Mixing): part A implemented,
-     Linux checks passed, `speech.nnhs` passed on the console (2026-12-07: D60; [plan](Spec-035-Audio-Speech-And-Mixing-Plan),
+     console and Linux checks passed, budgets set (2026-12-07: D60; [plan](Spec-035-Audio-Speech-And-Mixing-Plan),
      [tasks](Spec-035-Audio-Speech-And-Mixing-Tasks)): the `Interface` group, ducks by call and by rule, voice
      fades and position, `SoundChannel`, music from memory, `audio::sound_info` (experimental parts of
      [audio](API-Audio)); `examples/audio` gains a speech page, a self-check (`2611094F`) and a bench; reviewed
-     ([review](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-035.md)) and checked on the PC and Linux; `speech.nnhs` PASS on the Old 3DS XL (2026-12-09); pending: `bench.nnhs` there (its `mix`
-     and `memory` cases miss 1 frame of 600; streamed music is being fixed) and the streamed costs for the API page; part B (the build converts audio, DSP-ADPCM speech: D61) later
+     ([review](https://github.com/rafarvns/nnhge/blob/main/docs/reviews/2026-12-07-spec-035.md)) and checked on the PC and Linux; `speech.nnhs` and `bench.nnhs` PASS on the Old 3DS XL (2026-12-09,
+     every case 0 slots lost with D75's read-ahead; costs in the API page); part B (the build converts audio, DSP-ADPCM speech: D61) later
    - [x] [036 Dialogue lines and cutscene presentation](Spec-036-Dialogue-And-Cutscenes): implemented,
      console and Linux checks passed, budgets set (part A, 2026-12-07: D62, D63; [plan](Spec-036-Dialogue-And-Cutscenes-Plan),
      [tasks](Spec-036-Dialogue-And-Cutscenes-Tasks)): the experimental [dialogue](API-Dialogue) header (a line
